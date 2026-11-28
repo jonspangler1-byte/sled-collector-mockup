@@ -171,7 +171,16 @@ window.PROFILES = {
  text:["Made the Sled Master, a steerable metal-runner sled. Jonathan says the company was in business only one, maybe two years, and that the Sled Master was mostly advertised in 1947."]},
 37:{head:"Ski Sled Corporation · Chicago, Illinois · patented 1965–67; sold in the 1970s", conf:"High",
  ad:"images/ad-ski-sled-model-400.jpg", adcap:"Ski Sled Model 400 instructions. Rosebud Sled Museum collection.",
- text:["A subsidiary of Radio Steel & Mfg. Co. (today's Radio Flyer). The rider sat above two parallel skis, leaned to tilt them on edge, and used a hand brake."]}
+ text:["A subsidiary of Radio Steel & Mfg. Co. (today's Radio Flyer). The rider sat above two parallel skis, leaned to tilt them on edge, and used a hand brake."]},
+40:{head:"W. C. Pritchard Company · Adams, Massachusetts · 1913–1978", conf:"High",
+ text:["The W. C. Pritchard Company of Adams, Massachusetts, founded in 1913 by master blacksmith Walter C. Pritchard, was a pioneer commercial manufacturer of the traditional New England single-runner coasting sled known as the jack jumper (also called a jack jump, bump jumper, or skibock).",
+ "Pritchard set up his workshop at the junction of East Maple and Depot Streets to replace fragile, makeshift barrel-stave contraptions with rugged, standardized, steam-bent wooden runners and hand-forged steel hardware, and the firm sold factory-grade jack jumpers by nationwide parcel distribution in three sizes: Youth, Intermediate, and Adult.",
+ "The sled has a single steam-bent hardwood runner with a curved steel tracking shoe, a vertical wooden post mortised into the runner and braced with hand-forged iron straps, and an elevated bench seat; the rider sits with both feet off the ground and steers by shifting weight and dragging a heel.",
+ "Jack jumpers originated among late-19th-century Berkshire and Green Mountain loggers as hillside transit and competitive recreation; Pritchard turned that folk craft into a standardized, commercially cataloged product.",
+ "After 40 years of daily operation, Pritchard retired in 1953, sold the business, and moved to California, where he lived until his death in 1961.",
+ "The operation passed briefly to Harry B. Sherman and was acquired circa 1954–1955 by North Adams craftsman and violin maker Anthony “Tony” Barbuto, who continued semi-custom, small-batch production until ill health forced an end in 1978.",
+ "The business dissolved as post-WWII mass production favored steerable twin-runner sleds, molded plastic saucers, and modern alpine skiing, and as the jack jumper's labor-intensive steam-bending and custom ironwork proved incompatible with automated factory assembly.",
+ "[Note: the matrix lists the name as “W.P. Pritchard Co”; this profile follows the write-up’s W. C. Pritchard Company, for Walter C. Pritchard.]"]}
 };
 
 // ===== Sample collector data (EXAMPLE DATA – not real users) =====
