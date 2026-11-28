@@ -37,7 +37,7 @@ window.MAKERS_RAW = [
 [27,"Strand","Runner","1896–1943","","Menomonie, WI",false],
 [28,"Clark Auto Equipment Co","Pressed steel (three tubular runners)","1940","Sno-Rocket","Columbus, OH",false],
 [29,"“Snow Rocket” Sled","Bar runner, heavy","~1948","","Unknown",false],
-[30,"Thompson Corporation","Runner","~1950s–60s","Thompson, American","Brownstown, IN",false],
+[30,"Thompson Corporation","Runner","~1950s–60s","Thompson, American, Glider","Brownstown, IN",false],
 [31,"Firms Inc","Heavy bar runner","~1940–50","Flying Arrow","Detroit, MI",false],
 [32,"Quasi Manufacturing Co.","Runner","~1947","Sled Master","Chicago, IL",false],
 [33,"Viking Corp / Fliteaway","Ski sled (four)","~1960s–70s","Atomic Rocket, Fliteaway","Stoughton, WI",false],
@@ -268,14 +268,15 @@ window.PROFILES = {
  "A surviving sled carries a faded stencil that appears to read “PEERLESS No. 2 / Manufactured by / W. L. B[rown?] & Co / Elgin, Ill. / Pat. 1885.”",
  "On that reading, Peerless (including Peerless No. 2) is a model associated with Brown Manufacturing Co. of Elgin, Illinois, rather than a company name. Further research with the Elgin History Museum and the Gail Borden Public Library is pending."]},
 30:{head:"Thompson Corporation · Brownstown, Indiana · August 1946–1949", conf:"High (corporate history) / Medium (sled features, which follow the company's marketing claims)",
- img:"images/thompson-safety-sleds.jpg", cap:"Two surviving Thompson sleds, showing the arched crossbar, red-painted undercarriage, and “THOMPSON” stencil along the centerboard. Photo supplied by Jonathan Spangler.",
- alt:"Two wooden-deck Thompson sleds on concrete, side by side, with arched steering bars, faded red THOMPSON lettering down the center slats, and red-painted metal runners and undercarriages.",
- ad:"images/ad-thompson-safety-sled.jpg", adcap:"Thompson Safety Sled marketing sheet, Thompson Corporation, Brownstown, Indiana (year not printed). It highlights the Holl-O-Roll runner, scissor steering, and rear safety guard. Supplied by Jonathan Spangler.",
- adalt:"Period color advertisement for the Thompson Safety Sled: a yellow deck lettered THOMPSON, a red undercarriage, and inset diagrams of the Holl-O-Roll runner, scissor steering, and rear runner guard, signed Thompson Corporation, Brownstown, Indiana.",
+ img:"images/thompson-safety-sleds.jpg", cap:"Two surviving Thompson sleds, showing the arched crossbar, red-painted undercarriage, and centerboard stencils. One is clearly lettered “THOMPSON”; a faded stencil on the other appears to read “Glider.” Photo supplied by Jonathan Spangler.",
+ alt:"Two wooden-deck sleds on concrete, side by side, with arched steering bars and red-painted metal runners. The right-hand sled has a clear red THOMPSON stencil on the centerboard; the left-hand sled has a faded red stencil that appears to read Glider.",
+ ad:"images/ad-thompson-safety-sled.jpg", adcap:"Period marketing sheet, Thompson Corporation, Brownstown, Indiana (year not printed). It calls the line the “Thompson Safety Sled” and highlights the Holl-O-Roll runner, scissor steering, and rear safety guard. Supplied by Jonathan Spangler.",
+ adalt:"Period color advertisement that calls the line the Thompson Safety Sled: a yellow deck lettered THOMPSON, a red undercarriage, and inset diagrams of the Holl-O-Roll runner, scissor steering, and rear runner guard, signed Thompson Corporation, Brownstown, Indiana.",
  text:["The Thompson Corporation of Brownstown, Indiana, was incorporated in August 1946 as the National Manufacturing Corporation and is remembered locally as the Thompson Sled Company.",
  "It was headed by industrialist M. O. Thompson as president and W. B. Tischendorf of New Albany, Indiana, as vice president, and kept an executive sales and marketing office in Chicago.",
  "Full factory production ran from 1946 to 1948.",
- "The firm made the Thompson Safety Sled, marketed as “Modernized Quality Sleds at Sensible Prices.”",
+ "Surviving sleds were sold under the names Thompson, American, and — per Jonathan Spangler, as a faded centerboard stencil in the specimen photograph appears to read — Glider.",
+ "A period marketing sheet calls the line the “Thompson Safety Sled” and advertises “Modernized Quality Sleds at Sensible Prices.”",
  "Company materials describe patented “Holl-O-Roll” runners—a hollow-rolled, grooved profile meant to add rigidity, tracking, and lighter weight than solid-bar or flat shoes—along with scissor-type under-deck steering, a swivel-action front knee, a rear runner guard whose trailing tips folded back into the deck, and an all-metal riveted undercarriage with no exposed wood screws or nails.",
  "To avoid seasonal shutdowns, the factory also made canoe paddles and rowing oars from southern Indiana white ash, spruce, and basswood, plus kitchen step stools and the Hostesset table-service line, distributed through department-store catalogs.",
  "By 1949, intense price competition from mass-market firms such as S. L. Allen’s Flexible Flyer led Thompson to reorganize as Thompson & Ruby, Inc.; sled production ceased, and M. K. Summers bought the vacant factory that year and established the national headquarters of Marion-Kay Spices on the site."]}
@@ -406,7 +407,7 @@ window.MODELS = {
     {n:"Dealer ad",d:"Year not printed · photo supplied by Jonathan Spangler",img:"images/ad-kalamazoo-dealer.jpg"},
     {n:"Fleet Arrow",d:"Matrix (listed as “possibly”)",img:null},
     {n:"Flying Arrow",d:"Matrix (listed as “possibly”)",img:null}],
- 30:[{n:"Thompson Safety Sled",d:"Two surviving examples, showing the arched crossbar, red-painted undercarriage, and centerboard stencil · photo supplied by Jonathan Spangler",img:"images/thompson-safety-sleds.jpg"}]
+ 30:[{n:"Two surviving sleds",d:"One centerboard is stenciled “THOMPSON”; a faded stencil on the other appears to read “Glider.” Photo supplied by Jonathan Spangler",img:"images/thompson-safety-sleds.jpg"}]
 };
 
 // ===== Sleds for Sale =====
