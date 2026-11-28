@@ -14,13 +14,25 @@
   // Stripe checkout (Play Payments policy, App Store guideline 3.1.1).
   // Web / PWA browsers keep checkout. The wrappers set start_url ?src=twa or
   // ?src=ios, and/or document.referrer android-app://…
-  // SF_isIosApp() is true only inside the iOS wrapper (?src=ios).
+  // SF_isIosApp() is true only inside the iOS wrapper. Detect ?src=ios, the
+  // wrapper's "SledFinderiOS" (or older "PWAShell") UA suffix, and the
+  // app-platform cookie, and remember that in sessionStorage and localStorage
+  // so hash navigation and a later load without the query string still count
+  // as the iOS app.
   window.SF_isIosApp = function () {
+    const ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+    const cookie = (typeof document !== "undefined" && document.cookie) || "";
+    const fromQuery = /(?:^|[?&])src=ios(?:&|$)/.test(location.search);
+    const fromUa = /\b(?:PWAShell|SledFinderiOS)\b/.test(ua);
+    const fromCookie = /(?:^|;\s*)app-platform=iOS App Store(?:;|$)/.test(cookie);
+    const hit = fromQuery || fromUa || fromCookie;
     try {
-      const q = new URLSearchParams(location.search);
-      if (q.get("src") === "ios") sessionStorage.setItem("sf-src-ios", "1");
-      return sessionStorage.getItem("sf-src-ios") === "1";
-    } catch (e) { return /[?&]src=ios(&|$)/.test(location.search); }
+      if (hit) {
+        sessionStorage.setItem("sf-src-ios", "1");
+        localStorage.setItem("sf-src-ios", "1");
+      }
+      return hit || sessionStorage.getItem("sf-src-ios") === "1" || localStorage.getItem("sf-src-ios") === "1";
+    } catch (e) { return hit; }
   };
   // Name kept for older callers: true in either store app.
   window.SF_isAndroidTwa = function () {
@@ -728,7 +740,13 @@
     await loadPromoFlag();
     const { data } = await Cloud.client.auth.getSession();
     // Magic-link return (?code=…): strip it from the address bar once the session exists.
-    if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+    if (/[?&]code=/.test(location.search)) {
+      const q = new URLSearchParams(location.search);
+      const keep = [];
+      if (q.get("src") === "ios") keep.push("src=ios");
+      if (q.get("src") === "twa") keep.push("src=twa");
+      history.replaceState(null, "", location.pathname + (keep.length ? "?" + keep.join("&") : "") + location.hash);
+    }
     Cloud.ready = true;
     await onSession(data.session);
     window.addEventListener("online", () => Cloud.syncNow());

@@ -1212,6 +1212,7 @@ function restoreChrome(force){
     phone.style.height=Math.max(1,Math.round(window.visualViewport.height))+"px";
   }else if(phone){phone.style.height=""}
 }
+window.SF_restoreChrome=restoreChrome;
 function route(){
   closeSheet();
   const h=(location.hash||"#/home").slice(2).split("/");if(isIosApp()&&IOS_HIDDEN_ROUTES.includes(h[0])){location.replace("#/database");return}const fn=R[h[0]]||R.home;

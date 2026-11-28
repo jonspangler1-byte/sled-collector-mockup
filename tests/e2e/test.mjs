@@ -4,7 +4,7 @@ import { chromium, webkit, devices } from "playwright-core";
 import http from "http"; import fs from "fs"; import path from "path"; import crypto from "crypto";
 const ROOT = path.resolve(new URL("../..", import.meta.url).pathname);
 const FAKE = fs.readFileSync(new URL("./fake-supabase.js", import.meta.url), "utf8");
-const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png" };
+const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json" };
 const srv = http.createServer((req, res) => { const u = decodeURIComponent(req.url.split("?")[0]); const f = path.join(ROOT, u === "/" ? "index.html" : u);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end() }
   res.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res) });
@@ -816,6 +816,118 @@ FREE_PROMO = false;
   await go(page, "#/add");
   ok(await page.locator("#addpk .pk-demo").count() === 1, "web: + Demo photo is still shown outside the iOS app");
   await ctx.close();
+}
+
+// iOS detection: query, PWAShell UA, cookie; and it survives a stripped query string.
+{
+  const { ctx, page } = await device(false);
+  await page.goto(BASE + "?src=ios#/home"); await page.waitForTimeout(400);
+  ok(await page.evaluate(() => SF_isIosApp() && sessionStorage.getItem("sf-src-ios") === "1" && localStorage.getItem("sf-src-ios") === "1"), "ios detect: ?src=ios is stored");
+  await page.evaluate(() => history.replaceState(null, "", location.pathname + location.hash));
+  ok(await page.evaluate(() => location.search === "" && SF_isIosApp()), "ios detect: still detected after the query string is stripped");
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1 PWAShell SledFinderiOS", viewport: { width: 390, height: 844 } });
+  await ctx.route("**/config.js*", r => r.fulfill({ contentType: "application/javascript", body: `window.SF_CONFIG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",STRIPE_CHECKOUT:false,STRIPE_PAYMENT_LINK:"",STRIPE_PORTAL_LINK:"",SHOW_SAMPLE_DATA:true,FREE_ACCESS_PROMO:true};` }));
+  await ctx.route(/nominatim|photon|geocod|rosebudsledmuseum\.com|events\.json/i, r => r.fulfill({ status: 404, body: "" }));
+  await ctx.addInitScript(() => { localStorage.setItem("svc_role", JSON.stringify("premium")); });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "#/sled/s1"); await page.waitForTimeout(800);
+  ok(await page.evaluate(() => location.search === "" && SF_isIosApp()), "ios detect: SledFinderiOS user agent is treated as the iOS app, with no query string");
+  ok(await page.locator(".pk-demo").count() === 0 && await page.locator("form.cmt-form .pk-up").count() === 1, "ios detect: + Demo photo is hidden when identified by the user agent");
+  await ctx.close();
+}
+{
+  const { ctx, page } = await device(false);
+  await page.evaluate(() => { document.cookie = "app-platform=iOS App Store"; });
+  ok(await page.evaluate(() => SF_isIosApp()), "ios detect: app-platform cookie is treated as the iOS app");
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route("**/config.js*", r => r.fulfill({ contentType: "application/javascript", body: `window.SF_CONFIG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",STRIPE_CHECKOUT:false,STRIPE_PAYMENT_LINK:"",STRIPE_PORTAL_LINK:"",SHOW_SAMPLE_DATA:true,FREE_ACCESS_PROMO:true};` }));
+  await ctx.route(/nominatim|photon|geocod|rosebudsledmuseum\.com|events\.json/i, r => r.fulfill({ status: 404, body: "" }));
+  await ctx.route(/version\.json/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify({ version: "b999" }) }));
+  const page = await ctx.newPage();
+  await page.goto(BASE + "?src=ios#/home");
+  await page.waitForFunction(() => /(?:\?|&)_v=b999(?:&|$)/.test(location.search), null, { timeout: 8000 });
+  ok(/_v=b999/.test(await page.evaluate(() => location.search)) && /src=ios/.test(await page.evaluate(() => location.search)), "version: stale page reloads with _v and keeps ?src=ios");
+  const second = await page.evaluate(() => location.href);
+  await page.waitForTimeout(600);
+  ok(await page.evaluate(u => location.href === u, second), "version: reload does not loop once _v matches the new version");
+  await ctx.close();
+}
+
+// ════════ WebKit iPhone 14: comment + photo, then nav stays in view ════════
+{
+  let wk = null;
+  try { wk = await webkit.launch(); } catch (e) { ok(false, "webkit iPhone 14: could not launch (" + (e && e.message || e) + ")"); }
+  if (wk) {
+    const iPhone = devices["iPhone 14"] || devices["iPhone 13"];
+    const ctx = await wk.newContext({ ...iPhone, userAgent: (iPhone.userAgent || "") + " SledFinderiOS" });
+    await ctx.route("**/config.js*", r => r.fulfill({ contentType: "application/javascript", body: `window.SF_CONFIG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",STRIPE_CHECKOUT:false,STRIPE_PAYMENT_LINK:"",STRIPE_PORTAL_LINK:"",SHOW_SAMPLE_DATA:true,FREE_ACCESS_PROMO:true};` }));
+    await ctx.route(/nominatim|photon|geocod|rosebudsledmuseum\.com|events\.json/i, r => r.fulfill({ status: 404, body: "" }));
+    await ctx.addInitScript(() => { localStorage.setItem("svc_role", JSON.stringify("premium")); });
+    const errors = [];
+    const page = await ctx.newPage();
+    page.on("pageerror", e => errors.push(e.message));
+    const layout = () => page.evaluate(() => {
+      const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth;
+      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      const skip = el => el.closest && el.closest(".chips,.hscroll,.gal-track,.pk-thumbs,.cmt-phs,.side-note");
+      let maxRight = 0, culprit = "";
+      for (const el of document.querySelectorAll("body *")) {
+        const st = getComputedStyle(el);
+        if (st.display === "none" || st.visibility === "hidden" || skip(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        if (r.right > maxRight + 0.5) { maxRight = r.right; culprit = (el.className && String(el.className).slice(0, 60)) || el.tagName; }
+      }
+      const tab = document.getElementById("tabbar");
+      const tr = tab.getBoundingClientRect();
+      const view = document.getElementById("view");
+      return {
+        vw, vh, maxRight, culprit,
+        overflow: maxRight > vw + 1,
+        tabVisible: !!(tab && tr.width > 8 && tr.bottom <= vh + 2 && tr.top < vh && getComputedStyle(tab).display !== "none"),
+        demo: !!document.querySelector(".pk-demo"),
+        ios: !!(window.SF_isIosApp && window.SF_isIosApp()),
+        canScroll: view ? view.scrollHeight > view.clientHeight + 4 : false
+      };
+    });
+    await page.goto(BASE + "?src=ios#/sled/s1"); await page.waitForTimeout(900);
+    let L = await layout();
+    ok(L.ios && !L.demo, "webkit iPhone 14: iOS mode is on and + Demo photo is hidden");
+    ok(L.tabVisible, "webkit iPhone 14: bottom nav is visible before posting");
+    ok(!L.overflow, "webkit iPhone 14: no horizontal overflow on the sled page (" + L.culprit + " right=" + L.maxRight.toFixed(1) + " vw=" + L.vw + ")");
+    const ta = page.locator("form.cmt-form textarea[name=body]");
+    await ta.tap();
+    await ta.fill("WebKit comment after photo");
+    const picBuf = Buffer.from(DATAPIC.split(",")[1], "base64");
+    await page.setInputFiles("form.cmt-form input[type=file]", { name: "sled.jpg", mimeType: "image/jpeg", buffer: picBuf });
+    await page.waitForTimeout(500);
+    ok(await page.locator("form.cmt-form .pk-t").count() === 1, "webkit iPhone 14: chosen photo appears in the picker");
+    await page.locator("form.cmt-form button[type=submit]").tap(); await page.waitForTimeout(1000);
+    await page.evaluate(() => { const a = document.activeElement; if (a && a.blur) a.blur(); if (window.SF_restoreChrome) window.SF_restoreChrome(true); });
+    await page.waitForTimeout(400);
+    ok((await page.textContent(".cmt-list")).includes("WebKit comment after photo"), "webkit iPhone 14: comment posted");
+    L = await layout();
+    ok(!L.demo && !L.overflow, "webkit iPhone 14: no demo button or horizontal overflow after posting (" + L.culprit + " right=" + L.maxRight.toFixed(1) + " vw=" + L.vw + ")");
+    ok(L.tabVisible, "webkit iPhone 14: bottom nav is in the viewport after posting");
+    const scroll = await page.evaluate(() => {
+      const v = document.getElementById("view");
+      v.scrollTop = 240;
+      const mid = v.scrollTop;
+      v.scrollTop = 0;
+      return mid;
+    });
+    ok(scroll > 0, "webkit iPhone 14: the sled page scrolls after posting (mid=" + scroll + ")");
+    await page.locator('#tabbar a[data-tab="database"]').tap(); await page.waitForTimeout(400);
+    ok(await page.evaluate(() => location.hash) === "#/database", "webkit iPhone 14: bottom nav is tappable after posting");
+    ok(!errors.length, "webkit iPhone 14: no JS errors " + JSON.stringify(errors));
+    await ctx.close(); await wk.close();
+  }
 }
 
 await browser.close(); srv.close();
