@@ -25,7 +25,7 @@ window.MAKERS_RAW = [
 [15,"Maplewood Craft Industries","Single ski sled","1954–1962","Steermaster Bob-ski","Maplewood, MN",true],
 [16,"Wagner","Runner","1900–1930","Wagner","Cedar Falls, IA",true],
 [17,"Hunt, Helm, Ferris & Co. (Starline)","Steel sleds, Skeeboggan, Skee-Bob","1920s","Star, Cannon Ball, Skeeboggan","Harvard, IL",true],
-[18,"Duralite","Aluminum runner","1930s","Duralite Racer","Passaic, NY",true],
+[18,"Duralite","Aluminum runner","1930s","Duralite Racer","Passaic, NJ",true],
 [19,"“Snow Hawk” (distributed by American Gold Co.)","Ski sled","1917","Snow Hawk","Unknown, possibly Boston, MA",true],
 [20,"Crosby Gilzinger Co","Iron bar runner","1877–1904","Ulster","Rondout, NY",true],
 [21,"Ellingwood Turning Company","Metal bar runner","1913–1920","Oxford Sled","West Paris, ME",true],
@@ -34,7 +34,7 @@ window.MAKERS_RAW = [
 [24,"Maynard Miller","Cutters and clippers","","","Seneca Falls, NY",true],
 [25,"Helund","Runner","1940s/50s","American","Nokomis, IL",false],
 [26,"Turco / Mattel","Bobsleds","1940s/50s","Snoobee, Sno Bronco","St. Louis, MO",false],
-[27,"Strand","Runner","1920s","","Menomonee, WI",false],
+[27,"Strand","Runner","1896–1943","","Menomonie, WI",false],
 [28,"Clark Auto Equipment Co","Pressed steel (three tubular runners)","1940","Sno-Rocket","Columbus, OH",false],
 [29,"“Snow Rocket” Sled","Bar runner, heavy","~1948","","Unknown",false],
 [30,"Thompson Corporation","Runner","~1950s–60s","Thompson, American","Brownstown, IN",false],
@@ -56,19 +56,19 @@ window.MAKERS_RAW = [
 [46,"Crandell Toy","Cutter","1860–1870","Horse & Swan?","NYC",false],
 [47,"True Temper","Runner","1960","Snow Hawk","Harrisburg, PA",false],
 [48,"Snow Clipper (possibly Deposit Co.)","Scooter, 3 runner","","","?",false],
-[49,"Chicago Wire Chair","Folding sled","","","Chicago, IL",false],
+[49,"Chicago Wire Chair","Folding sled","c. 1890s–1920s","","Chicago, IL",false],
 [50,"Ice Surfer","Ski board","","","Libertyville, IL",false],
 [51,"Flying Bob","Bob, round steering bar","","","?",false],
 [52,"Tubular Steel Sled Co.","Cutter","1900","Known only from an advert","Montrose, PA",false],
 [53,"Ney Mfg","Cutter","","Unknown","Canton, OH",false],
-[54,"Barry Toycraft","Ski bob sled","","Snow King Olympic Bobsled","St Paul, MN",false],
+[54,"Barry Toycraft","Ski bob sled","1930s–1960s","Snow King Olympic Bobsled","St Paul, MN",false],
 [55,"Thrill Coaster","Airplane","","Mfg unknown","Possibly NJ",false],
 [56,"Gendron Wheel Co","Runner","","Pioneer","Toledo, OH",false],
 [57,"Deposit Mfg Co.","Cutter","","","Deposit, NY",false],
 [58,"Wabash","Steel “hand sleds”; cutter, clipper","","","Wabash, IN",false],
 [59,"Martin & Heagy Mfg Company","Unknown","1915","“Hickory Coaster” (no image; known only through a list of manufacturers)","Elizabethtown, PA",false],
 [60,"Bent Run Ladder Mfg Co.","Steerable runner?","1915","Known only from an advert","Indiana, PA",false],
-[61,"Rumsey Mfg Co.","Tubular steel","1886?–1898","Youth's Companion","Detroit, MI",false]
+[61,"Rumsey Mfg Co.","Tubular steel","~1886–1898","Youth's Companion","Detroit, MI",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
