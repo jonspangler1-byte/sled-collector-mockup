@@ -47,7 +47,7 @@ window.MAKERS_RAW = [
 [37,"Ski Sled Corporation","Ski sled (two)","1960s–70s","Slalom 400","Chicago, IL",false],
 [38,"Sheffield Manufacturing Company","Runner","1910–1915","","Burr Oak, MI",false],
 [39,"Seymour Manufacturing Co.","Runner","–1950","Flying Cloud","Seymour, IN",false],
-[40,"W.P. Pritchard Co","Single ski sled","1915–30s","Jack Jumper Ski","Adams, MA",false],
+[40,"W. C. Pritchard Co.","Single ski sled","1913–1978","Jack Jumper Ski","Adams, MA",false],
 [41,"Woodstock Manufacturing Co","Ski sled or ski-bob (two)","1920s–30s","“Ski-bob”","Rochester, NY",false],
 [42,"Winner Boat Company","Tri-runner sled","1930s–40s","Winner Racer","Trenton, NJ",false],
 [43,"Peerless","Cutter, single wrapped/folded runner","","","???, IL",false],
@@ -179,8 +179,17 @@ window.PROFILES = {
  "Jack jumpers originated among late-19th-century Berkshire and Green Mountain loggers as hillside transit and competitive recreation; Pritchard turned that folk craft into a standardized, commercially cataloged product.",
  "After 40 years of daily operation, Pritchard retired in 1953, sold the business, and moved to California, where he lived until his death in 1961.",
  "The operation passed briefly to Harry B. Sherman and was acquired circa 1954–1955 by North Adams craftsman and violin maker Anthony “Tony” Barbuto, who continued semi-custom, small-batch production until ill health forced an end in 1978.",
- "The business dissolved as post-WWII mass production favored steerable twin-runner sleds, molded plastic saucers, and modern alpine skiing, and as the jack jumper's labor-intensive steam-bending and custom ironwork proved incompatible with automated factory assembly.",
- "[Note: the matrix lists the name as “W.P. Pritchard Co”; this profile follows the write-up’s W. C. Pritchard Company, for Walter C. Pritchard.]"]}
+ "The business dissolved as post-WWII mass production favored steerable twin-runner sleds, molded plastic saucers, and modern alpine skiing, and as the jack jumper's labor-intensive steam-bending and custom ironwork proved incompatible with automated factory assembly."]},
+41:{head:"Woodstock Manufacturing Company · Woodstock, Vermont, and Rochester, New York · c. 1914–1920s", conf:"High (patent, merger, and products) / Medium (later history; a closing date is not given in the source)",
+ text:["The Woodstock Manufacturing Company, Inc., originated with the workshop inventions of brothers Leo R. Bourdon and Allan P. Bourdon in Woodstock, Vermont, and was the commercial producer of the Ski-Bob and the broader Green Mountain Line of winter sporting goods.",
+ "Leo and Allan filed a patent on December 6, 1915, granted October 9, 1917, as U.S. Patent No. 1,242,514, for a steerable ski sled whose parallel wide ski runners supported an elevated riding bench; steering used integrated rocker arms and lateral levers engaging the snow along the runners, rather than twisting the frame.",
+ "The Green Mountain Line included Ski-Bobs, Jumping Ski-Bobs, Double Runner Bobs, skis, ski-boggans, and bindings, and catalogs billed the jumping and double-runner models as built with enough flex and resilience to withstand airborne landings.",
+ "On Mount Tom and local golf-club slopes in Woodstock, riders built snow ramps and kickers and launched Ski-Bobs airborne in community exhibitions and downhill speed races.",
+ "In the late 1910s a corporate consolidation reorganized the firm as The Woodstock Manufacturing Company, Rochester, N.Y., absorbing the original Vermont company, Rochester's Traders' Box and Lumber Company, and the Adjustable Sales Corporation, under directors including Clair C. Harper, Charles L. Townsend, Harry I. Robinson, Henry C. Runne, and B. Bretschneider.",
+ "The merger was capitalized at $1,000,000, with $430,000 in starting capital, and combined Vermont timber acreage and water-mill rights with Rochester manufacturing: winter equipment was made and shipped f.o.b. from the Woodstock mill, while nursery products—including the nationally advertised Kumfy Krib wheeled bassinet, the Uajustit Car, the Ducky-Doo, and household mangles—were produced in Rochester.",
+ "As corporate manufacturing transferred to Rochester, the Bourdon brothers turned to aviation.",
+ "After flight training at Gallaudet in 1917 and service as a World War I flight instructor, Allan served overseas for the Curtiss Aeroplane and Motor Company in England, and in 1928 he established the Bourdon Aircraft Corporation in Rhode Island, designing the Kitty Hawk biplane (“Flies like a hawk, lands like a kitten”) and later earning induction into the Rhode Island Aviation Hall of Fame.",
+ "In August 1917, Allan and Leo piloted a Gallaudet plane to Woodstock and made the first recorded aircraft landing in the town, on the Woodstock Country Club golf course; Leo later served as a flight mechanic on early demonstration tours and worked at Convair (Consolidated Vultee Aircraft Corporation), building military aircraft."]}
 };
 
 // ===== Sample collector data (EXAMPLE DATA – not real users) =====
