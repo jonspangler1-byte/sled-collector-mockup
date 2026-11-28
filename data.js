@@ -50,7 +50,7 @@ window.MAKERS_RAW = [
 [40,"W. C. Pritchard Co.","Single ski sled","1913–1978","Jack Jumper Ski","Adams, MA",false],
 [41,"Woodstock Manufacturing Co","Ski sled or ski-bob (two)","c. 1914–1920s","“Ski-bob”","Woodstock, VT & Rochester, NY",false],
 [42,"Winner Boat Company","Tri-runner sled","1930s–40s","Winner Racer","Trenton, NJ",false],
-[43,"Peerless","Cutter, single wrapped/folded runner","","","???, IL",false],
+[43,"Brown Manufacturing Co.","Cutter, single wrapped/folded runner","1880s","Peerless, Peerless No. 2","Elgin, IL",false],
 [44,"Monoblade (possibly American Acme)","Mono runner","","","?",false],
 [45,"Winner Ice Cycle","Tri-runner","","","?",false],
 [46,"Crandell Toy","Cutter","1860–1870","Horse & Swan?","NYC",false],
@@ -262,7 +262,11 @@ window.PROFILES = {
 61:{head:"Rumsey Mfg. Co. · Detroit, Michigan · c. 1886–1898", conf:"Medium",
  text:["Rumsey Mfg. Co. was a Detroit hardware and architectural tube fabricator.",
  "It produced the Youth's Companion sled, an early Victorian design that used hollow tubular steel runners for greater rigidity than brittle flat iron.",
- "The firm closed seasonal sled production before 1900 to supply tubular chassis and cycle parts to Detroit's growing automobile industry."]}
+ "The firm closed seasonal sled production before 1900 to supply tubular chassis and cycle parts to Detroit's growing automobile industry."]},
+43:{head:"Brown Manufacturing Co. · Elgin, Illinois · patent 1885", conf:"Medium / Low",
+ text:["A U.S. patent, No. 312,964, titled “Iron Sled,” was granted February 24, 1885, to William L. Brown, with witnesses Chas. P. Hime and O. J. Wilmarth.",
+ "A surviving sled carries a faded stencil that appears to read “PEERLESS No. 2 / Manufactured by / W. L. B[rown?] & Co / Elgin, Ill. / Pat. 1885.”",
+ "On that reading, Peerless (including Peerless No. 2) is a model associated with Brown Manufacturing Co. of Elgin, Illinois, rather than a company name. Further research with the Elgin History Museum and the Gail Borden Public Library is pending."]}
 };
 
 
