@@ -28,7 +28,7 @@ window.MAKERS_RAW = [
 [18,"Duralite","Aluminum runner","1930s","Duralite Racer","Passaic, NJ",true],
 [19,"“Snow Hawk” (distributed by American Gold Co.)","Ski sled","1917","Snow Hawk","Unknown, possibly Boston, MA",true],
 [20,"Crosby Gilzinger Co","Iron bar runner","1877–1904","Ulster","Rondout, NY",true],
-[21,"Ellingwood Turning Company","Metal bar runner","1913–1920","Oxford Sled","West Paris, ME",true],
+[21,"Ellingwood Turning Company","Metal bar runner","1913–1931+","Oxford Sled #36, #43, #50, #150","West Paris, ME",true],
 [22,"Withington","","","","",true],
 [23,"Wilkinson","","","","",true],
 [24,"Maynard Miller","Cutters and clippers","","","Seneca Falls, NY",true],
