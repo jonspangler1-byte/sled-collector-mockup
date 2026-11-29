@@ -53,9 +53,11 @@ const iosSafe=html=>{if(!isIosApp()||typeof html!=="string")return html;
     .replace(/<a\b[^>]*href="#\/upgrade"[^>]*>Unlock<\/a>/g,"")
     .replace(/ · \$15\/yr/g,"").replace(/ \(\$15\/yr\)/g,"").replace(/ \$15\/year\./g,"")
     .replace(/Premium maker\. Upgrade to see/g,"Premium maker. Members only")
-    .replace(/<a\b[^>]*href="#\/(?:identify|map)(?:\/[^"]*)?"[^>]*>[\s\S]*?<\/a>/g,"").replace(/ · (?=<\/dd>)/g,"")};
-// Demo-only features hidden in the iOS app: Photo ID (sample results) and the Sled Picker Map (sample pins).
-const IOS_HIDDEN_ROUTES=["identify","map"];
+    .replace(/<a\b[^>]*href="#\/map(?:\/[^"]*)?"[^>]*>[\s\S]*?<\/a>/g,"").replace(/ · (?=<\/dd>)/g,"")};
+// Demo-only feature hidden in the iOS app: the Sled Picker Map (sample pins). Photo ID is shown as a preview.
+const IOS_HIDDEN_ROUTES=["map"];
+const previewBadge='<span class="sample-tag preview-badge">Preview</span>';
+const ID_PREVIEW_NOTE="Preview: photo identification is still in development. Results shown are sample matches, not an analysis of your photo.";
 const twaPremiumHtml=signedIn=>`<p class="small muted" style="text-align:center">${twaPremiumNote}</p>${signedIn?`<button type="button" class="btn" id="refreshP">${isIosApp()?"Refresh membership":"I've paid, refresh"}</button>`:`<a class="btn" href="#/account">Sign in</a>`}`;
 const canViewAs=()=>!CLOUD||CLOUD.realRole()==="admin";
 const role=()=>{if(CLOUD)return CLOUD.role();const r=LS.get("role",null);return ROLES[r]?r:(LS.get("premium",false)?"premium":"free")};
@@ -179,7 +181,7 @@ const databaseGate=()=>gate(lapsed()?"Membership lapsed":"The Sled Maker and Mod
 const dbIco=p=>`<span class="db-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
 const dbIntro=()=>`${promoBanner()}<h3 class="sec" id="database">Sled Maker and Model Database</h3><p class="legend">${openAccess()?"Free for a limited time — browse the shared database and add your sleds with a free account.":"Subscribers (paid members) can view and add their sleds, and search and map others' sleds."}</p>
 <nav class="db-links" aria-label="Database tools">
-  <a class="db-link" href="#/identify">${dbIco('<path d="M4 8h3l2-3h6l2 3h3v11H4V8z"/><circle cx="12" cy="13.5" r="3.2"/>')}Photo ID${canViewCatalog()?"":" 🔒"}</a>
+  <a class="db-link" href="#/identify">${dbIco('<path d="M4 8h3l2-3h6l2 3h3v11H4V8z"/><circle cx="12" cy="13.5" r="3.2"/>')}Photo ID ${previewBadge}${canViewCatalog()?"":" 🔒"}</a>
   <a class="db-link" href="#/map">${dbIco('<path d="M9 3.5l6 2.5 5-2v15l-5 2-6-2.5-5 2.5v-15l5-2.5z"/><path d="M9 3.5v15M15 6v15"/>')}Sled Picker Map${canViewCatalog()?"":" 🔒"}</a>
   <a class="db-link" href="#/search">${dbIco('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>')}Search</a>
   ${canViewCatalog()?`<a class="db-link db-link-add" href="#/add">${dbIco('<path d="M12 5v14M5 12h14"/>')}Add a sled</a>`:""}
@@ -417,8 +419,8 @@ R.home=()=>{bar(window.APP_SHORT,{sub:"Rosebud Sled Museum",act:'<a class="act" 
   const feed=allSleds().filter(s=>s.shared);
   const free=MAKERS.filter(isFree);
   return `<div class="hero" style="background-image:url(images/hero-flexible-flyer-3c-deck-p60.jpg)"><div class="in"><b>Coasting Through History</b><span>American sled makers, 1850–1990 · tap for the timeline</span></div><a href="#/timeline" style="position:absolute;inset:0;z-index:2" aria-label="Timeline"></a></div>
-  <div class="chips"><a class="chip on" href="#/database">Sled Maker and Model Database</a><a class="chip" href="#/identify">📷 Photo ID</a><a class="chip" href="#/idhelp">What sled is this?</a><a class="chip" href="#/map">🗺 Sled Picker Map ${canViewCatalog()?"":"🔒"}</a><a class="chip" href="#/sale">Sleds for Sale ${canSell()?"":"🔒"}</a><a class="chip" href="#/photos">Community photos ${premium()?"":"🔒"}</a><a class="chip" href="#/search">Search</a><a class="chip" href="#/timeline">Timeline ${premium()?"":"🔒"}</a><a class="chip" href="#/articles">Articles</a><a class="chip" href="#/events">Upcoming Events</a>${outLinkChips()}</div>
-  <div class="pad" style="padding-top:12px;padding-bottom:0"><a class="btn pine" href="#/identify">📷 Identify a sled from a photo${canViewCatalog()?"":" · try the demo"}</a>${orderMagBtn("margin-top:10px")}<button type="button" class="btn" style="margin-top:10px" onclick="startTour()">▶ Start tour</button><p class="legend" style="margin:8px 0 0;padding:0;text-align:center"><a href="#/suggest">💬 Send a suggestion to the developer</a></p></div>
+  <div class="chips"><a class="chip on" href="#/database">Sled Maker and Model Database</a><a class="chip" href="#/identify">📷 Photo ID ${previewBadge}</a><a class="chip" href="#/idhelp">What sled is this?</a><a class="chip" href="#/map">🗺 Sled Picker Map ${canViewCatalog()?"":"🔒"}</a><a class="chip" href="#/sale">Sleds for Sale ${canSell()?"":"🔒"}</a><a class="chip" href="#/photos">Community photos ${premium()?"":"🔒"}</a><a class="chip" href="#/search">Search</a><a class="chip" href="#/timeline">Timeline ${premium()?"":"🔒"}</a><a class="chip" href="#/articles">Articles</a><a class="chip" href="#/events">Upcoming Events</a>${outLinkChips()}</div>
+  <div class="pad" style="padding-top:12px;padding-bottom:0"><a class="btn pine" href="#/identify">📷 Identify a sled from a photo ${previewBadge}${canViewCatalog()?"":" · try the preview"}</a>${orderMagBtn("margin-top:10px")}<button type="button" class="btn" style="margin-top:10px" onclick="startTour()">▶ Start tour</button><p class="legend" style="margin:8px 0 0;padding:0;text-align:center"><a href="#/suggest">💬 Send a suggestion to the developer</a></p></div>
   ${canViewCatalog()?"":dbIntro()+databaseGate()}
   ${!canViewCatalog()?"":`<h3 class="sec">What sled is this? <a href="#/idhelp">See all</a></h3>
   <div style="padding:0 16px">${window.ID_POSTS.slice(0,1).map(q=>`<a class="card idcard" href="#/idhelp"><div class="th" style="background-image:url('${q.img}')"></div><div><div class="small" style="font-weight:600">@${esc(q.user)} <span class="sample-tag">Example</span></div><div style="font-size:.84rem;margin-top:3px">${esc(q.q)}</div><div class="small muted" style="margin-top:3px">${q.answers.length} answer${q.answers.length==1?"":"s"} · Help identify →</div></div></a>`).join("")}</div>`}
@@ -498,7 +500,7 @@ R.add=(editId)=>{const E=editId?allSleds().find(x=>x.id==editId):null;
   <label class="toggle"><span>Share in the Sled Maker and Model Database<small>Off = only you can see it</small></span><span class="sw"><input type="checkbox" name="shared" checked><i></i></span></label>
   ${adminEdit?'<p class="legend" style="margin:0;padding:0">Saving marks this post “Edited by Sled Finder”.</p>':ackHTML()}
   <button class="btn solid" type="submit">${E?"Save changes":"Save sled"}</button>
-  ${E?"":`<p class="legend" style="margin:0">${openAccess()?"You can edit or delete your own posts later.":"Paid members can edit or delete their own posts later."}</p>${draft?'<p class="legend" style="margin:0">Maker, years and origin ZIP were filled from the photo ID demo. You can change anything before you save.</p>':""}<a class="btn" href="#/identify">📷 Identify from a photo first</a><a class="btn" href="#/idhelp">Not sure? Ask “What sled is this?”</a>`}</form>`;
+  ${E?"":`<p class="legend" style="margin:0">${openAccess()?"You can edit or delete your own posts later.":"Paid members can edit or delete their own posts later."}</p>${draft?'<p class="legend" style="margin:0">Maker, years and origin ZIP were filled from the Photo ID preview. You can change anything before you save.</p>':""}<a class="btn" href="#/identify">📷 Identify from a photo first ${previewBadge}</a><a class="btn" href="#/idhelp">Not sure? Ask “What sled is this?”</a>`}</form>`;
 };
 R.edit=id=>R.add(id);
 R.sled=id=>{const s=allSleds().find(x=>x.id==id);if(!s)return R.home();const m=+s.maker?M(s.maker):null;
@@ -561,7 +563,7 @@ R.search=()=>{bar("Search",{back:true,sub:"Makers, models, collectors"});tab("da
 };
 R.idhelp=()=>{bar("What sled is this?",{back:true,sub:"Community ID help"});tab("home");
   if(!canViewCatalog())return databaseGate();
-  return `<div class="pad"><a class="btn pine" href="#/identify">📷 Identify from a photo</a><a class="btn solid" style="margin-top:10px" href="#/add">Post a photo for community ID</a></div>
+  return `<div class="pad"><a class="btn pine" href="#/identify">📷 Identify from a photo ${previewBadge}</a><a class="btn solid" style="margin-top:10px" href="#/add">Post a photo for community ID</a></div>
   <div class="feed">${window.ID_POSTS.map(q=>`<article class="card post"><div class="ph" style="background-image:url('${q.img}')"></div><div class="meta"><div class="who"><span class="av">${initials(q.user)}</span>@${esc(q.user)} <span class="sample-tag">Example data</span></div><div style="font-size:.88rem">${esc(q.q)}</div>
   ${q.answers.map(a=>`<div style="margin-top:8px;padding:8px 10px;background:var(--stone);border-radius:10px;font-size:.8rem">${esc(a)}</div>`).join("")}
   <div class="bar"><span>💬 ${q.answers.length} answers</span><span>✋ I know this one</span></div></div></article>`).join("")}</div>`;
@@ -697,7 +699,7 @@ R.profile=()=>{bar("Profile",{sub:ROLES[role()]});tab("profile");
   <div class="menu"><a href="#/notifications">Notifications ${unreadNotificationCount()?`<span class="small muted">${unreadNotificationCount()} new ›</span>`:"<span>›</span>"}</a><a href="#/collection">My collection <span>›</span></a><a href="#/photos">Community photos ${premium()?"":"🔒"}<span>›</span></a><a href="#/ticket">Museum ticket ${premium()?"":"🔒"}<span>›</span></a><a href="#/idhelp">My ID requests <span>›</span></a><a href="#/upgrade">Subscription <span class="small muted">${ROLES[role()]} ›</span></a><a href="${esc(magazine().orderUrl)}" target="_blank" rel="noopener">📖 Order Vintage Runner Magazine <span>↗</span></a><a href="#/blocked">🚫 Blocked users ${blockList().length?`<span class="small muted">${blockList().length} ›</span>`:"<span>›</span>"}</a>${CLOUD&&CLOUD.realRole()==="admin"?'<a href="#/reports">⚑ Reports (admin) <span>›</span></a>':""}<a href="#/suggest">💬 Send a suggestion to the developer <span>›</span></a></div>
   ${driveSyncHTML()}
   ${canViewAs()?`<h3 class="sec">${CLOUD?"Preview as (admin, this screen only)":"Demo role switcher"}</h3><div class="menu roles">${Object.keys(ROLES).map(k=>`<label><span>${ROLES[k]}</span><input type="radio" name="role" value="${k}" ${role()===k?"checked":""}></label>`).join("")}</div>`:""}
-  <div class="menu"><a href="#/database">Sled Maker and Model Database ${canViewCatalog()?"":"🔒"}<span>›</span></a><a href="#/identify">Identify a sled from a photo ${canViewCatalog()?"":"🔒"}<span>›</span></a><a href="#/map">Sled Picker Map ${canViewCatalog()?"":"🔒"}<span>›</span></a><a href="#/timeline">Coasting Through History ${premium()?"":"🔒"}<span>›</span></a><a href="#/articles">Articles <span>›</span></a><a href="#/events">Upcoming Events <span>›</span></a><a href="#/makers">Sled makers directory <span>›</span></a></div>
+  <div class="menu"><a href="#/database">Sled Maker and Model Database ${canViewCatalog()?"":"🔒"}<span>›</span></a><a href="#/identify"><span>Identify a sled from a photo ${previewBadge}${canViewCatalog()?"":" 🔒"}</span><span>›</span></a><a href="#/map">Sled Picker Map ${canViewCatalog()?"":"🔒"}<span>›</span></a><a href="#/timeline">Coasting Through History ${premium()?"":"🔒"}<span>›</span></a><a href="#/articles">Articles <span>›</span></a><a href="#/events">Upcoming Events <span>›</span></a><a href="#/makers">Sled makers directory <span>›</span></a></div>
   <h3 class="sec">About</h3>
   ${outLinkMenu()}
   <div class="menu"><a href="#/privacy">Privacy: private sleds are visible only to you <span>›</span></a><a href="#/terms">Terms &amp; Community Guidelines (draft) <span>›</span></a></div>
@@ -779,11 +781,11 @@ const ID_DEMO={
 };
 
 R.identify=()=>{
-  bar("Identify a sled",{back:true,sub:"Photo search · demo"});tab("home");
-  const tryNote=canViewCatalog()?"":`<div class="id-try"><b>Try the demo.</b> Use the sample photo to see how Photo ID works. Real identifications are part of Premium.<a class="btn gold sm" href="#/upgrade" style="margin-top:8px">${lapsed()?"Renew membership · $15/yr":"Join · $15/yr"}</a></div>`;
+  bar("Identify a sled",{back:true,sub:"Preview"});tab("home");
+  const tryNote=canViewCatalog()?"":`<div class="id-try"><b>Try the preview.</b> Use the sample photo to see how Photo ID will work. Results are sample matches, not a real identification.</div>`;
   setTimeout(()=>{
     const preview=$("#idpreview"), file=$("#idfile"), go=$("#idgo"), results=$("#idresults"), hint=$("#idhint");
-    const showPreview=src=>{preview.style.backgroundImage=`url('${src}')`;preview.classList.add("has");preview.dataset.src=src;go.disabled=false;hint.textContent="You can retake or choose a different photo, then run the demo identification."};
+    const showPreview=src=>{preview.style.backgroundImage=`url('${src}')`;preview.classList.add("has");preview.dataset.src=src;go.disabled=false;hint.textContent="You can retake or choose a different photo, then run the preview identification."};
     file.onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;try{showPreview(await resizeFile(f))}catch(e){const r=new FileReader();r.onload=()=>showPreview(r.result);r.readAsDataURL(f)}};
     $("#idsample").onclick=()=>showPreview("images/flexible-flyer-3c-p60.jpg");
     const renderResults=(mode,busy)=>{
@@ -791,7 +793,7 @@ R.identify=()=>{
       const demo=ID_DEMO[mode]||ID_DEMO.high, low=demo.band==="low";
       const rows=demo.rows.map((r,i)=>{const m=mapByKey(r.key);return `<label class="id-row"><input type="radio" name="idpick" value="${r.key}" ${!low&&i===0?"checked":""}><span class="id-sw" style="background:${m?m.color:"#888"}"></span><span class="id-name">${esc(m?m.label:r.key)} <span class="sample-tag">Sample result</span></span><span class="id-pct">${r.pct}%</span><span class="id-bar"><i style="width:${r.pct}%;background:${m?m.color:"#888"}"></i></span></label>`}).join("");
       results.classList.remove("hide");
-      results.innerHTML=`<div class="id-banner">Demo — sample results, not a real identification.</div>
+      results.innerHTML=`<div class="id-note">${esc(ID_PREVIEW_NOTE)}</div>
         <div class="id-head"><b>${esc(demo.title)}</b><p>${esc(demo.note)}</p></div>
         <div class="id-list">${rows}</div>
         ${low?`<div class="id-low"><p>You can file this as <b>Unknown maker</b> or type a <b>Custom</b> guess (for example, “Likely Pratt or Kalamazoo”).</p>
@@ -823,15 +825,15 @@ R.identify=()=>{
     };
     go.onclick=()=>{if(!preview.dataset.src){toast("Add a photo first");return}renderResults("high",true);setTimeout(()=>renderResults("high",false),700)};
   });
-  return `<div class="id-banner">Demo — sample results, not a real identification.</div>
+  return `<div class="id-note">${esc(ID_PREVIEW_NOTE)}</div>
     <div class="pad id-flow">${tryNote}
-      <p class="id-lead">Take or upload a photo of a vintage sled. This mockup does not run a real model; it shows how ranked matches, confirm/correct, and the add-sled form will work.</p>
+      <p class="id-lead">Take or upload a photo of a vintage sled, or use the sample photo, to see how ranked matches, confirm/correct, and the add-sled form will work.</p>
       <div class="id-preview" id="idpreview"><span>No photo yet</span></div>
       <div class="row2">
         <label class="btn">Upload a photo<input type="file" id="idfile" accept="image/*" hidden></label>
         <button type="button" class="btn" id="idsample">Use a sample photo</button>
       </div>
-      <p class="small muted" id="idhint">In a real build, location data is stripped from the photo before it is stored or sent. This demo never leaves your browser.</p>
+      <p class="small muted" id="idhint">In a real build, location data is stripped from the photo before it is stored or sent. This preview never leaves your browser.</p>
       <div class="id-angles">
         <b>Helpful angles</b>
         <ul>
@@ -842,7 +844,7 @@ R.identify=()=>{
         </ul>
         <p>One clear photo is enough for this demo. Extra angles can be added later.</p>
       </div>
-      <button type="button" class="btn solid" id="idgo" disabled>Identify (demo)</button>
+      <button type="button" class="btn solid" id="idgo" disabled>Identify (preview)</button>
       <div id="idresults" class="id-results hide"></div>
     </div>`;
 };
@@ -1236,7 +1238,7 @@ window.addEventListener("orientationchange",()=>setTimeout(()=>restoreChrome(tru
 document.addEventListener("click",e=>{const t=e.target.closest("[data-soon]");if(t){e.preventDefault();toast("Coming in the real app")}});
 const TOUR=[
  {h:"#/home",t:"Welcome to Sled Finder",b:"A quick look around. Tap “Viewing as” at the top any time to see the app as Free, Premium, Lapsed or Admin."},
- {h:"#/identify",t:"Photo ID",b:"Snap or upload a sled photo and get ranked maker matches. This demo shows sample results; tap “Use a sample photo”, then Identify."},
+ {h:"#/identify",t:"Photo ID (Preview)",b:"Snap or upload a sled photo. This preview is still in development; results are sample matches, not an analysis of your photo. Tap “Use a sample photo”, then Identify."},
  {h:"#/maker/1",t:"Maker pages",b:"Each of the 61 makers has a page: where and when they worked, models, photos and history. Some makers are free; the rest are Premium."},
  {h:"#/map",t:"Sled Picker Map",b:"Where sleds were found, coloured by maker, across the US, Canada, the UK and Ireland. Town level only, never an address. Members can pan, zoom and filter."},
  {h:"#/sale",t:"Sleds for Sale",b:"Signed-in members, including free members, can browse sleds for sale and post their own listings. You need to sign in first."},

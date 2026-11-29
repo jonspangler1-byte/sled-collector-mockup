@@ -717,20 +717,55 @@ FREE_PROMO = true;
   await go(C.page, "#/database"); await C.page.waitForTimeout(300);
   ok(!(await C.page.textContent("#view")).includes("Rude Runner"), "hidden: signed-out visitors no longer see the hidden sled");
   await C.ctx.close();
-  // 4) iOS app: Photo ID and the demo map are hidden; the web keeps them.
+  // 4) iOS app: Photo ID is shown as a preview; the demo map stays hidden. Web also labels Photo ID as a preview.
+  const PREVIEW_NOTE = "Preview: photo identification is still in development. Results shown are sample matches, not an analysis of your photo.";
+  const idLinkText = async page => (await page.locator('#view a[href="#/identify"]').evaluateAll(els => els.map(e => e.textContent).join(" ")));
+  const sampleLabels = async page => page.locator("#idresults .id-row .sample-tag").evaluateAll(els => els.map(e => e.textContent.trim()));
+  const runPreviewId = async page => {
+    await page.click("#idsample"); await page.waitForTimeout(200);
+    await page.click("#idgo"); await page.waitForTimeout(1200);
+  };
   const I = await device(true, null, { FREE_ACCESS_PROMO: true });
   await I.page.goto(BASE + "?src=ios#/home"); await I.page.waitForTimeout(800);
-  for (const h of ["#/home", "#/database", "#/add", "#/profile"]) { await go(I.page, h); ok(await I.page.locator('#view a[href="#/identify"], #view a[href="#/map"]').count() === 0, "ios: no Photo ID or Map link on " + h) }
+  for (const h of ["#/home", "#/database", "#/profile"]) {
+    await go(I.page, h);
+    ok(await I.page.locator('#view a[href="#/identify"]').count() >= 1, "ios: Photo ID link on " + h);
+    ok(await I.page.locator('#view a[href="#/map"]').count() === 0, "ios: no Map link on " + h);
+    ok(/Preview/.test(await idLinkText(I.page)), "ios: Photo ID is labeled Preview on " + h);
+  }
+  // Live signed-out #/add is a sign-in gate; the add-sled form itself is checked in the mockup under iOS mode.
+  const AddIos = await device(false, null, { FREE_ACCESS_PROMO: true });
+  await AddIos.page.goto(BASE + "?src=ios#/add"); await AddIos.page.waitForTimeout(800);
+  ok(await AddIos.page.evaluate(() => window.SF_isIosApp()), "ios: add-form check is in iOS mode");
+  ok(await AddIos.page.locator("#addf").count() === 1, "ios: add-sled form is shown");
+  ok(await AddIos.page.locator('#view a[href="#/identify"]').count() >= 1, "ios: Photo ID link on #/add");
+  ok(await AddIos.page.locator('#view a[href="#/map"]').count() === 0, "ios: no Map link on #/add");
+  ok(/Preview/.test(await idLinkText(AddIos.page)), "ios: Photo ID is labeled Preview on #/add");
+  await AddIos.ctx.close();
   await go(I.page, "#/identify"); await I.page.waitForTimeout(300);
-  ok(await I.page.evaluate(() => location.hash) === "#/database", "ios: #/identify redirects to the database");
+  ok(await I.page.evaluate(() => location.hash) === "#/identify", "ios: #/identify stays on Photo ID");
+  ok((await I.page.textContent("#view")).includes(PREVIEW_NOTE), "ios: Photo ID screen has the preview note");
+  await runPreviewId(I.page);
+  const iosTags = await sampleLabels(I.page);
+  ok(iosTags.length >= 5 && iosTags.every(t => /sample/i.test(t)), "ios: each Photo ID result is labeled as a sample");
+  ok((await I.page.textContent("#idresults")).includes(PREVIEW_NOTE), "ios: results repeat the preview note");
   await go(I.page, "#/map"); await I.page.waitForTimeout(300);
   ok(await I.page.evaluate(() => location.hash) === "#/database", "ios: #/map redirects to the database");
-  ok(await I.page.locator('#tabbar a[href="#/identify"], #tabbar a[href="#/map"]').count() === 0, "ios: no Photo ID or Map in the bottom bar");
+  ok(await I.page.locator('#tabbar a[href="#/map"]').count() === 0, "ios: no Map in the bottom bar");
   ok(!I.errors.length, "ios hide: no JS errors " + JSON.stringify(I.errors));
   await I.ctx.close();
   const W = await device(true, null, { FREE_ACCESS_PROMO: true });
   await go(W.page, "#/database");
   ok(await W.page.locator('#view a[href="#/identify"]').count() >= 1 && await W.page.locator('#view a[href="#/map"]').count() >= 1, "web: Photo ID and Map links are unchanged");
+  ok(/Preview/.test(await idLinkText(W.page)), "web: Photo ID tile is labeled Preview");
+  await go(W.page, "#/home");
+  ok(/Preview/.test(await idLinkText(W.page)), "web: Photo ID home entry is labeled Preview");
+  await go(W.page, "#/identify"); await W.page.waitForTimeout(300);
+  ok(await W.page.evaluate(() => location.hash) === "#/identify", "web: identify route still works");
+  ok((await W.page.textContent("#view")).includes(PREVIEW_NOTE), "web: Photo ID screen has the preview note");
+  await runPreviewId(W.page);
+  const webTags = await sampleLabels(W.page);
+  ok(webTags.length >= 5 && webTags.every(t => /sample/i.test(t)), "web: each Photo ID result is labeled as a sample");
   await go(W.page, "#/map"); await W.page.waitForTimeout(300);
   ok(await W.page.evaluate(() => location.hash) === "#/map", "web: map route still works");
   await W.ctx.close();
