@@ -498,7 +498,7 @@ window.MAP_MAKERS = [
   {key:"wagner",     id:16, label:"Wagner", color:"#b03a2e", short:"Wagner"},
   {key:"starline",   id:17, label:"Hunt, Helm, Ferris & Co. (Starline)", color:"#1a5276", short:"Starline"},
   {key:"duralite",   id:18, label:"Duralite", color:"#717d7e", short:"Duralite"},
-  {key:"snowhawk",   id:19, label:"“Snow Hawk” (American Gold Co.)", color:"#1b4f72", short:"Snow Hawk"},
+  {key:"snowhawk",   id:19, label:"“Snow Hawk” (American Golf Co.)", color:"#1b4f72", short:"Snow Hawk"},
   {key:"crosby",     id:20, label:"Crosby Gilzinger Co.", color:"#6e2c00", short:"Crosby Gilzinger"},
   {key:"ellingwood", id:21, label:"Ellingwood Turning Company", color:"#145a32", short:"Ellingwood"},
   {key:"withington", id:22, label:"Withington", color:"#4a235a", short:"Withington"},
