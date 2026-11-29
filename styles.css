@@ -50,7 +50,7 @@ img{display:block;max-width:100%}
 .view{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--stone);-webkit-overflow-scrolling:touch}
 .pad{padding:16px}
 .tabbar{flex:none;display:flex;justify-content:space-around;align-items:flex-end;background:#fff;border-top:1px solid var(--line);padding:6px 1px 22px;gap:0;z-index:20;width:100%;max-width:100%}
-.tabbar a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-size:.5rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding:6px 0 0;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tabbar a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-size:.47rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding:6px 0 0;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tabbar .ic{font-size:1rem;line-height:1;height:1.15em;display:flex;align-items:center;justify-content:center}
 .tabbar .ic svg{display:block;width:1.05em;height:1.05em}
 .tabbar a.on{color:var(--red)}
@@ -457,7 +457,7 @@ table.ins{width:100%;border-collapse:collapse;font-size:.76rem;background:#fff}
 table.ins th,table.ins td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 @media print{.side-note,.appbar,.tabbar,.statusbar,.notch,#toast,.tour,.btn{display:none!important}.phone,.screen,.view{all:unset;display:block}}
 
-/* 8-item tab bar sizing lives with .tabbar rules above */
+/* 9-item tab bar sizing lives with .tabbar rules above */
 
 /* community comments */
 .cmt-list{padding:0 16px 8px;display:flex;flex-direction:column;gap:10px}

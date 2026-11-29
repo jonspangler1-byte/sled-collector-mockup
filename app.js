@@ -585,7 +585,7 @@ function articleSourceLabel(a){return a&&a.source==="vintage-runner"?"Vintage Ru
 function isComingSoon(a){if(!a)return false;if(a.coming_soon===true||a.comingSoon===true)return true;const d=a.data||{};return d.comingSoon===true||d.coming_soon===true}
 function listedArticle(a){return !!(a&&a.published!==false&&(!a.example||isComingSoon(a)))}
 function listedArticles(){return liveArticles().filter(listedArticle).slice().sort((a,b)=>{const ac=isComingSoon(a)?1:0,bc=isComingSoon(b)?1:0;if(ac!==bc)return ac-bc;return (a.sort_order||0)-(b.sort_order||0)})}
-function canReadArticle(a){if(!a||isComingSoon(a))return false;if(a.access==="free")return !!a.hasBody;return premium()&&!!a.hasBody}
+function canReadArticle(a){if(!a||isComingSoon(a))return false;if(a.access==="free")return !!a.hasBody;return premium()&&!!a.hasBody} // openAccess()/promo does not unlock exclusive articles
 
 // Order link for everyone (all tiers): the magazine section on rosebudsledmuseum.com (same link the app already uses).
 const orderMagBtn=(st)=>`<a class="btn gold" href="${esc(magazine().orderUrl)}" target="_blank" rel="noopener"${st?` style="${st}"`:""}>📖 Order Vintage Runner Magazine</a>`;
@@ -611,7 +611,7 @@ R.magazine=()=>{
   const M=magazine(), all=listedArticles();
   const free=all.filter(a=>a.access==="free");
   const exclusive=all.filter(a=>a.access!=="free");
-  bar("Articles",{back:true,sub:"Free and exclusive articles"});tab("home");
+  bar("Articles",{back:true,sub:"Free and exclusive articles"});tab("content");
   const tags=a=>{
     const bits=[];
     if(isComingSoon(a))bits.push("Coming soon");
@@ -642,7 +642,7 @@ R.article=id=>{
   const all=liveArticles();
   const a=articleById(id);
   if(!a){
-    bar("Articles",{back:true,sub:"Not available yet"});tab("home");
+    bar("Articles",{back:true,sub:"Not available yet"});tab("content");
     return `<div class="pad" style="padding-top:24px"><p class="legend">That article isn't available yet. It will show up here after Sled Finder finishes loading it.</p><p class="legend"><a href="#/articles">Back to articles</a></p></div>`;
   }
   const d=a.data||{};
@@ -652,7 +652,7 @@ R.article=id=>{
   const can=canReadArticle(a);
   const live=listedArticles(); const sib=live.filter(x=>!isComingSoon(x)&&((x.access==="free")===(a.access==="free")));
   const i=sib.findIndex(x=>x.id===a.id), prev=sib[i-1], next=sib[i+1];
-  bar(a.source==="vintage-runner"?"Vintage Runner":"Articles",{back:true,sub:articleSourceLabel(a)+(isComingSoon(a)?" · Coming soon":a.access==="free"?" · Free":" · Exclusive")});tab("home");
+  bar(a.source==="vintage-runner"?"Vintage Runner":"Articles",{back:true,sub:articleSourceLabel(a)+(isComingSoon(a)?" · Coming soon":a.access==="free"?" · Free":" · Exclusive")});tab("content");
   let body="";
   if(isComingSoon(a)){
     body=`<div class="pad" style="padding:18px 0 8px;text-align:center"><p class="legend" style="margin:0 0 12px">This article is coming soon.</p>${a.access==="exclusive"&&!premium()?`<a class="btn gold" href="#/upgrade">Join to read · $15/yr</a>`:""}</div>`;

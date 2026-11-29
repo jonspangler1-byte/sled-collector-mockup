@@ -133,6 +133,7 @@ await expectOk("promo on: free can read shared-sled notifications","free",`selec
 await expectOk("promo on: free still cannot read photo notifications","free",`select * from notifications where kind='photo'`, r=>r.rows.length===0);
 await expectErr("promo on: free still cannot insert a community photo","free",`insert into photo_posts(client_id,caption,photos) values('pp-promo','x',array['https://example/c.jpg'])`);
 await expectOk("promo on: exclusive article bodies stay members-only","free",`select id from articles where access='exclusive'`, r=>r.rows.length===0);
+await expectOk("promo on: free article body still readable","free",`select id from articles where access='free'`, r=>r.rows.some(x=>x.id==="samuel-leeds-allen")&&r.rows.some(x=>x.id==="free-test"));
 
 await db.exec(`update public.app_settings set value_bool = false where key = 'free_access_promo'`);
 await expectOk("promo off: free_access_promo() is false","anon",`select public.free_access_promo() as on`, r=>r.rows[0].on===false);
