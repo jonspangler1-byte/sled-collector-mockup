@@ -26,7 +26,7 @@ window.MAKERS_RAW = [
 [16,"Wagner","Runner","1900–1930","Wagner","Cedar Falls, IA",true],
 [17,"Hunt, Helm, Ferris & Co. (Starline)","Steel sleds, Skeeboggan, Skee-Bob","1920s","Star, Cannon Ball, Skeeboggan","Harvard, IL",true],
 [18,"Duralite","Aluminum runner","1930s","Duralite Racer","Passaic, NJ",true],
-[19,"“Snow Hawk” (distributed by American Gold Co.)","Ski sled","1917","Snow Hawk","Unknown, possibly Boston, MA",true],
+[19,"“Snow Hawk” (distributed by American Golf Co.)","Bike sled","c. 1920s–early 1930s","Snow Hawk Bike Sled","Boston, MA",true],
 [20,"Crosby Gilzinger Co","Iron bar runner","1877–1904","Ulster","Rondout, NY",true],
 [21,"Ellingwood Turning Company","Metal bar runner","1913–1931+","Oxford Sled #36, #43, #50, #150","West Paris, ME",true],
 [22,"Withington","","","","",true],
