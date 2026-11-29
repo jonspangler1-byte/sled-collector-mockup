@@ -15,10 +15,10 @@ window.MAKERS_RAW = [
 [5,"American Acme Company","Runner","1927–1960s","Skyplane, Flexoplane, Iceplane, Monoplane","Emigsville, PA",true],
 [6,"Buffalo Sled Co. / Auto Wheel Coaster Co.","Runner","1899–1964","Fleetwing line of sleds and bobs","North Tonawanda, NY",true],
 [7,"Garton Toy Company","Runner","1900–1970s","Penguin, Steamliner, Silver Streak, Trailbreaker","Sheboygan, WI",true],
-[8,"Pratt Mfg Co.","Runner","1870s–1952","Flyaway, Red Rocket, Chieftain","Coldwater, MI",true],
+[8,"Pratt Manufacturing Company","Steerable runner sled","1882–1952","Flyaway, Chieftain, Red Rocket","Coldwater, MI",true],
 [9,"Chicago Roller Skate Co","Runner & summer sled wheels","~1940s","Steer Sled","Chicago, IL",true],
 [10,"Turner and Thomas","One-piece runner","1909","Steel Flyer","Chicago, IL",true],
-[11,"Kalamazoo Sled Company","Runner","","Possibly Flying Arrow, Speed Demon, Fleet Arrow","Kalamazoo, MI",true],
+[11,"Kalamazoo Sled Company","Runner, saucer","1894–1972","Champion (Speed Demon, Champion Racer), Sno-ette, Champion Flying Disc","Kalamazoo, MI",true],
 [12,"The American National Company","Runner","1920–1940","Viking, American Ace, Pioneer, Skippy Sno Plane, Skippy Racer","Toledo, OH",true],
 [13,"Richards & Wilcox Manufacturing Company","Folding runner sled / Steerable folding sled","c. 1901–1916","No. 600 Little Giant, Flex-O-Fold #610 (Models 1, 2, and 3)","Aurora, IL",true],
 [14,"CJ Johnson Co Safety Sled","Runner","1911–1941","Streamline Klipper, Safety Sled, Victor Easy Guider, Race-o'-plane","Mount Jewett & Bradford, PA",true],
@@ -31,7 +31,7 @@ window.MAKERS_RAW = [
 [21,"Ellingwood Turning Company","Metal bar runner","1913–1931+","Oxford Sled #36, #43, #50, #150","West Paris, ME",true],
 [22,"Withington","","","","",true],
 [23,"Wilkinson","","","","",true],
-[24,"Maynard Miller","Cutters and clippers","","","Seneca Falls, NY",true],
+[24,"Maynard Miller Manufacturing Company","Rigid Clipper sleds / Hand cutters","c. 1870–c. 1908","Clipper","Seneca Falls, NY",true],
 [25,"Helund","Runner","1940s/50s","American","Nokomis, IL",false],
 [26,"Turco / Mattel","Bobsleds","1940s/50s","Snoobee, Sno Bronco","St. Louis, MO",false],
 [27,"Strand","Runner","1896–1943","","Menomonie, WI",false],
@@ -520,7 +520,7 @@ window.MAP_MAKERS = [
   {key:"acme",       id:5,  label:"American Acme Company", color:"#6A1B9A", short:"American Acme"},
   {key:"autowheel",  id:6,  label:"Buffalo Sled Co. / Auto Wheel Coaster Co.", color:"#00838F", short:"Auto-Wheel Coaster"},
   {key:"garton",     id:7,  label:"Garton Toy Company", color:"#AD1457", short:"Garton"},
-  {key:"pratt",      id:8,  label:"Pratt Mfg Co.", color:"#6D4C41", short:"Pratt"},
+  {key:"pratt",      id:8,  label:"Pratt Manufacturing Company", color:"#6D4C41", short:"Pratt"},
   {key:"crs",        id:9,  label:"Chicago Rollerskate Co.", color:"#2a6f7a", short:"Chicago Rollerskate"},
   {key:"tt",         id:10, label:"Turner and Thomas", color:"#6b4e31", short:"Turner & Thomas"},
   {key:"kal",        id:11, label:"Kalamazoo Sled Company", color:"#283593", short:"Kalamazoo"},
@@ -536,7 +536,7 @@ window.MAP_MAKERS = [
   {key:"ellingwood", id:21, label:"Ellingwood Turning Company", color:"#145a32", short:"Ellingwood"},
   {key:"withington", id:22, label:"Withington", color:"#4a235a", short:"Withington"},
   {key:"wilkinson",  id:23, label:"Wilkinson", color:"#7d6608", short:"Wilkinson"},
-  {key:"miller",     id:24, label:"Maynard Miller", color:"#1c2833", short:"Maynard Miller"}
+  {key:"miller",     id:24, label:"Maynard Miller Manufacturing Company", color:"#1c2833", short:"Maynard Miller"}
 ];
 
 // Northeast demo pins (200 SAMPLE points, not real finds) live in map-pins.js,
