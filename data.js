@@ -29,8 +29,8 @@ window.MAKERS_RAW = [
 [19,"“Snow Hawk” (distributed by American Golf Co.)","Bike sled","c. 1920s–early 1930s","Snow Hawk Bike Sled","Boston, MA",true],
 [20,"Crosby Gilzinger Co","Iron bar runner","1877–1904","Ulster","Rondout, NY",true],
 [21,"Ellingwood Turning Company","Metal bar runner","1913–1931+","Oxford Sled #36, #43, #50, #150","West Paris, ME",true],
-[22,"Withington","","","","",true],
-[23,"Wilkinson","","","","",true],
+[22,"Withington (Withington Toy Company / Withington Products)","Ski-blade steerable / Toboggans","1945–late 1970s","Bob-O-Link, Space Sled, Algonquin Toboggan, Yukon Trailmaster","West Minot, ME (Buckfield from 1945)",true],
+[23,"Wilkinson Manufacturing Co.","Flexible steel runner / Bobs","1890–mid-1930s (brief traces a lineage from 1860)","Storm King (Nos. 0–6), National Coaster (Nos. 10–14), Boys' Double Ripper","Binghamton, NY",true],
 [24,"Maynard Miller Manufacturing Company","Rigid Clipper sleds / Hand cutters","c. 1870–c. 1908","Clipper","Seneca Falls, NY",true],
 [25,"Hedlund Manufacturing Co.","Wood deck / steel runner","1949–1969 (sleds 1953–1969)","Hedlund American, Snoboggan","Nokomis, IL (Opelika, AL plant 1957)",false],
 [26,"Turco Manufacturing Co.","Tubular steel steerable / Toboggans","1945–1980s (sleds late 1960s–1970s)","Sno Bee III, Wheelie Sled (Pat. 3,840,241)","Du Quoin, IL (St. Louis to 1959)",false],
@@ -621,7 +621,7 @@ window.MAP_MAKERS = [
   {key:"crosby",     id:20, label:"Crosby Gilzinger Co.", color:"#6e2c00", short:"Crosby Gilzinger"},
   {key:"ellingwood", id:21, label:"Ellingwood Turning Company", color:"#145a32", short:"Ellingwood"},
   {key:"withington", id:22, label:"Withington", color:"#4a235a", short:"Withington"},
-  {key:"wilkinson",  id:23, label:"Wilkinson", color:"#7d6608", short:"Wilkinson"},
+  {key:"wilkinson",  id:23, label:"Wilkinson Manufacturing Co.", color:"#7d6608", short:"Wilkinson"},
   {key:"miller",     id:24, label:"Maynard Miller Manufacturing Company", color:"#1c2833", short:"Maynard Miller"}
 ];
 
