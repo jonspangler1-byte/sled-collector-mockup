@@ -11,7 +11,7 @@ window.MAKERS_RAW = [
 [1,"S. L. Allen & Co. / Flexible Flyer","Steerable runner sled / Wheeled coaster","1868–1968 (sleds 1889–1998; brand continues)","Flexible Flyer (Nos. 1–5, 37C, 41J, 60J), Tuxedo Racer, Airline (Ace, Patrol, Pursuit, Racer), Fire Fly, Yankee Clipper, Flexy Racer, Fairy Coaster","Philadelphia, PA; Medina, OH; West Point, MS; Olney, IL",true],
 [2,"Fire Fly / Yankee Clipper – Planet Jr","Runner","1900s–1970s","Numerous","Philadelphia, PA; Medina, OH",true],
 [3,"Paris Manufacturing Company / Paricon","Runner, clipper, cutter / Toboggans","1861–1989 (successor Paricon from 1991)","Speedaway (also called Speedway), Dirigo Clipper, Black Beauty, Columbian Clipper, White Star, Speedster","South Paris, ME",true],
-[4,"Standard Novelty Works","Runner","1900s–1980","Lightning Guider, Master Bomber, Challenger, King of the Hill","Duncannon, PA",true],
+[4,"Standard Novelty Works","Steerable runner / Gooseneck bumper","1904–1990 (sleds to 1988)","Lightning Guider, Master Bomber, Challenger, King of the Hill, Lightning Speedster, Lightning Flyer, American Racer, The Racer, Sno-ball, Lightning Guider Bobs","Duncannon, PA",true],
 [5,"American Acme Company","Runner","1927–1960s","Skyplane, Flexoplane, Iceplane, Monoplane","Emigsville, PA",true],
 [6,"Buffalo Sled Co. / Auto Wheel Coaster Co.","Runner","1899–1964","Fleetwing line of sleds and bobs","North Tonawanda, NY",true],
 [7,"Garton Toy Company","Steerable runner / Cutter","1879–1975","Penguin, Steamliner, Silver Streak, Trailbreaker, Dragon Head Sleigh, Eskimo, Dreadnaught, Torpedo Racer, Comet #9060, Snow King","Sheboygan, WI",true],
