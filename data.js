@@ -2,7 +2,7 @@
 window.APP_NAME = "Sled Finder";   // name chosen by Jonathan, 18 Nov 2026
 window.APP_SHORT = "Sled Finder";
 
-// ===== 61 American sled makers =====
+// ===== 62 American sled makers =====
 // Source: "List of American Sled Manufacturers (1850-1990)" matrix (American_Sled_Manufacturers_Matrix.pdf),
 // Jonathan Spangler / Rosebud Sled Museum. "book: true" = listed in Joan Palicia's books (black entries);
 // "book: false" = Jonathan's own finds (green entries). Fields are copied as written in the matrix; blanks stay blank.
@@ -68,7 +68,8 @@ window.MAKERS_RAW = [
 [58,"Wabash Manufacturing Co.","T-section steel runner / steel coaster","c.1904–c.1924","Wabash Steel Sled (128/132/136), Steel Coaster","Wabash, IN (1904–10); Terre Haute, IN (1910–24)",false],
 [59,"Martin & Heagy Mfg Company","Unknown","1915","“Hickory Coaster” (no image; known only through a list of manufacturers)","Elizabethtown, PA",false],
 [60,"Bent Rung Ladder & Mfg. Co.","Steerable runner sled, cots, ladders","1891–1929 (sleds by 1925)","Steering sleds (catalog name unknown)","Indiana, PA",false],
-[61,"Rumsey Manufacturing Co.","Continuous tubular steel hand sled","1886–1898 (sled 1892–1893)","Youth's Companion Hand Sled","Detroit (Hamtramck), MI",false]
+[61,"Rumsey Manufacturing Co.","Continuous tubular steel hand sled","1886–1898 (sled 1892–1893)","Youth's Companion Hand Sled","Detroit (Hamtramck), MI",false],
+[62,"Flierl Products Co.","Single-runner prone snow coaster","c. 1937–1939","Mono-Ski","Buffalo, NY (1353 Genesee Street)",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
@@ -403,6 +404,15 @@ window.PROFILES = {
  "In October 1892, Rumsey began making an exclusive subscription premium for the Boston magazine The Youth's Companion: a tubular-steel hand sled with runners of continuous steel tubing, advertised as able to carry half a ton, or more than 1,000 pounds.",
  "Rumsey was its exclusive maker; the magazine offered the sled for a new subscription plus 50 cents, or $1.75 cash.",
  "In 1898 the plant was absorbed into the Detroit Carriage Manufacturing Co.; later successor firms, not Rumsey itself, built wooden auto bodies for early Cadillac and Oldsmobile models."]},
+62:{head:"Flierl Products Co. · Buffalo, New York · c. 1937–1939",
+ text:["Flierl Products Co. was a consumer specialty offshoot of the Christian Flierl family woodworking, architectural millwork, and planing mill business in Western New York, and it operated from 1353 Genesee Street in Buffalo, at the intersection of Genesee and the New York Central Belt Line industrial rail spur.",
+ "Circa 1937–1939, in the late-Depression recreational ski boom that followed the 1932 Lake Placid Winter Games and the mid-1930s arrival of mechanized rope tows, the company introduced the Mono-Ski, a hybrid single-blade snow coaster designed for prone, head-down descent.",
+ "The Mono-Ski combined the broad carving surface of a wide alpine ski with the raised deck and steel side-rails of a sled: an elevated platform over a single, wide hardwood runner, with curved steel forward handgrips, so a rider could lie prone or kneel and steer by toe-drags and lateral balance rather than ski poles or edge bindings.",
+ "The brief says Flierl engineered it so riders could experience high-speed ski carving without the costly boots, bindings, and technical instruction of conventional skiing.",
+ "It was promoted in the 1938 American Ski Annual at $10.95, or $11.50 and up west of the Mississippi, and the brief describes national advertising in sporting journals and department stores; a display advertisement in that annual presented the Mono-Ski as patented.",
+ "The brief says that price was considerably higher than conventional steel-runner sleds such as S. L. Allen's Flexible Flyer or Auto-Wheel Coaster sleds, which sold between $2.50 and $5.00, while resorts began standardizing on two-ski alpine gear.",
+ "After the United States entered World War II, the brief says, the War Production Board froze non-essential civilian access to tubular steel, hardware fasteners, and kiln-dried ash lumber, and production lines for recreational coasters across the country were shuttered or repurposed.",
+ "Rather than continuing consumer toys after the war, the Flierl family discontinued the consumer products division and, according to the brief, refocused entirely on the Christian Flierl Co. planing mill and industrial architectural woodwork at 1352–1358 Genesee Street."]},
 43:{head:"Brown Manufacturing Co. · Elgin, Illinois · patent 1885", conf:"Medium / Low",
  text:["A U.S. patent, No. 312,964, titled “Iron Sled,” was granted February 24, 1885, to William L. Brown, with witnesses Chas. P. Hime and O. J. Wilmarth.",
  "A surviving sled carries a faded stencil that appears to read “PEERLESS No. 2 / Manufactured by / W. L. B[rown?] & Co / Elgin, Ill. / Pat. 1885.”",
