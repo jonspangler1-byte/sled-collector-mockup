@@ -748,7 +748,17 @@ window.TOWN_COORDS = {
  "toledo, oh":[41.65,-83.54],"columbus, oh":[39.96,-83.00],"cleveland, oh":[41.50,-81.69],"philadelphia, pa":[39.95,-75.17],
  "york, pa":[39.96,-76.73],"duncannon, pa":[40.40,-77.03],"bradford, pa":[41.96,-78.64],"pittsburgh, pa":[40.44,-80.00],
  "south paris, me":[44.22,-70.51],"portland, me":[43.66,-70.26],"boston, ma":[42.36,-71.06],"new york, ny":[40.71,-74.01],
- "buffalo, ny":[42.89,-78.88],"north tonawanda, ny":[43.04,-78.86],"binghamton, ny":[42.10,-75.92],"denver, co":[39.74,-104.99]
+ "buffalo, ny":[42.89,-78.88],"north tonawanda, ny":[43.04,-78.86],"binghamton, ny":[42.10,-75.92],"denver, co":[39.74,-104.99],
+ "emigsville, pa":[40.01,-76.73],"medina, oh":[41.14,-81.86],"hutchinson, mn":[44.89,-94.37],"passaic, nj":[40.86,-74.13],
+ "rondout, ny":[41.93,-74.00],"kingston, ny":[41.93,-74.00],"west paris, me":[44.32,-70.57],"west minot, me":[44.17,-70.37],
+ "seneca falls, ny":[42.91,-76.80],"nokomis, il":[39.30,-89.29],"du quoin, il":[38.01,-89.24],"brownstown, in":[38.88,-86.04],
+ "stoughton, wi":[42.92,-89.22],"manitowoc, wi":[44.09,-87.66],"charleston, sc":[32.82,-79.96],"burr oak, mi":[41.85,-85.32],
+ "seymour, in":[38.96,-85.89],"adams, ma":[42.62,-73.12],"woodstock, vt":[43.60,-72.55],"rochester, ny":[43.16,-77.62],
+ "trenton, nj":[40.22,-74.77],"fennimore, wi":[42.98,-90.66],"harrisburg, pa":[40.27,-76.89],"montrose, pa":[41.83,-75.88],
+ "canton, oh":[40.80,-81.37],"deposit, ny":[42.06,-75.43],"wabash, in":[40.80,-85.82],"terre haute, in":[39.47,-87.41],
+ "elizabethtown, pa":[40.15,-76.60],"indiana, pa":[40.62,-79.15],"canastota, ny":[43.08,-75.75],"mount jewett, pa":[41.73,-78.64],
+ "new richmond, wi":[45.12,-92.54],"west point, ms":[33.61,-88.65],"olney, il":[38.73,-88.08],"nyc":[40.71,-74.01],
+ "new york city, ny":[40.71,-74.01],"st. paul, mn":[44.95,-93.09]
 };
 window.STATE_CENTROIDS = {AL:[32.8,-86.8],AK:[64.7,-152.0],AZ:[34.3,-111.7],AR:[34.9,-92.4],CA:[37.2,-119.5],CO:[39.0,-105.5],CT:[41.6,-72.7],
  DE:[39.0,-75.5],FL:[28.6,-82.4],GA:[32.7,-83.4],HI:[20.8,-156.3],ID:[44.4,-114.6],IL:[40.0,-89.2],IN:[39.9,-86.3],IA:[42.1,-93.5],

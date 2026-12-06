@@ -52,10 +52,9 @@ const iosSafe=html=>{if(!isIosApp()||typeof html!=="string")return html;
   return html.replace(/<a\b(?=[^>]*href="#\/upgrade")(?=[^>]*class="[^"]*\b(?:btn|promo|nudge)\b)[^>]*>[\s\S]*?<\/a>/g,"")
     .replace(/<a\b[^>]*href="#\/upgrade"[^>]*>Unlock<\/a>/g,"")
     .replace(/ · \$15\/yr/g,"").replace(/ \(\$15\/yr\)/g,"").replace(/ \$15\/year\./g,"")
-    .replace(/Premium maker\. Upgrade to see/g,"Premium maker. Members only")
-    .replace(/<a\b[^>]*href="#\/map(?:\/[^"]*)?"[^>]*>[\s\S]*?<\/a>/g,"").replace(/ · (?=<\/dd>)/g,"")};
-// Demo-only feature hidden in the iOS app: the Sled Picker Map (sample pins). Photo ID is shown as a preview.
-const IOS_HIDDEN_ROUTES=["map"];
+    .replace(/Premium maker\. Upgrade to see/g,"Premium maker. Members only")};
+// Photo ID is shown as a preview in the iOS app. The Sled Picker Map is available on web and iOS.
+const IOS_HIDDEN_ROUTES=[];
 const previewBadge='<span class="sample-tag preview-badge">Preview</span>';
 const ID_PREVIEW_NOTE="Preview: photo identification is still in development. Results shown are sample matches, not an analysis of your photo.";
 const twaPremiumHtml=signedIn=>`<p class="small muted" style="text-align:center">${twaPremiumNote}</p>${signedIn?`<button type="button" class="btn" id="refreshP">${isIosApp()?"Refresh membership":"I've paid, refresh"}</button>`:`<a class="btn" href="#/account">Sign in</a>`}`;
@@ -849,67 +848,151 @@ R.identify=()=>{
     </div>`;
 };
 
+
+function lookupTown(name){
+  if(!name)return null;
+  let k=String(name).toLowerCase().replace(/\./g,"").replace(/\s+/g," ").trim();
+  if(k==="nyc"||k==="n y c"||k==="new york city, ny")k="new york, ny";
+  const table=window.TOWN_COORDS||{};
+  if(table[k])return {key:k,lat:table[k][0],lng:table[k][1]};
+  const alt=k.replace(/\bst\s+/,"st ");
+  if(table[alt])return {key:alt,lat:table[alt][0],lng:table[alt][1]};
+  return null;
+}
+function parseMakerTowns(area){
+  if(!area)return [];
+  const a=String(area).trim();
+  if(/^[?]+$|^unknown$/i.test(a))return [];
+  if(/maker location unknown/i.test(a))return [];
+  const chunks=a.split(/\s*;\s*|\s+&\s+|\s+and\s+(?=[A-Z])/).map(s=>s.trim()).filter(Boolean);
+  const towns=[];
+  for(let p of chunks){
+    p=p.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+    p=p.replace(/^(promoted in|also advertised in)\s+/i,"");
+    if(/^(nyc|n\.?y\.?c\.?)$/i.test(p)){towns.push("New York, NY");continue}
+    const re=/([A-Za-z][A-Za-z .'\-]*),\s*([A-Z]{2})\b/g;
+    let m; while((m=re.exec(p))) towns.push(m[1].trim()+", "+m[2]);
+  }
+  const seen=new Set(), out=[];
+  towns.forEach(t=>{const k=t.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(t)}});
+  return out;
+}
+function makerPlace(m){
+  if(!m)return null;
+  const names=parseMakerTowns(m.area);
+  for(const n of names){
+    const hit=lookupTown(n);
+    if(hit)return {lat:hit.lat,lng:hit.lng,town:n,all:names};
+  }
+  return null;
+}
+function makerPinColor(id){
+  const e=MAP_MAKERS.find(x=>x.id==id&&!x.brand);
+  if(e)return e.color;
+  const pal=["#3E5C4A","#6B4F2A","#2F5D7C","#7A3B2E","#4A5A2E","#5C3D6E","#1E6B5C","#8A5A1E","#3B4E6B","#6E3B4A"];
+  return pal[(+id||0)%pal.length];
+}
+function sledColor(s){
+  const key=mapKeyForSled(s);
+  const ent=key&&mapByKey(key);
+  if(ent)return ent.color;
+  return makerPinColor(s&&s.maker);
+}
+function postedSledPins(){
+  return allSleds().filter(s=>(s.shared||isOwn(s))&&s.lat!=null&&s.lng!=null&&s.locType!=="na");
+}
+function spreadPins(list){
+  const groups={};
+  list.forEach((p,i)=>{
+    const k=(+p.lat).toFixed(2)+","+(+p.lng).toFixed(2);
+    (groups[k]=groups[k]||[]).push(p);
+  });
+  const out=[];
+  Object.values(groups).forEach(arr=>{
+    arr.forEach((p,i)=>{
+      if(arr.length===1){out.push(p);return}
+      const r=0.012, ang=(2*Math.PI*i)/arr.length;
+      out.push(Object.assign({},p,{lat:+(p.lat+r*Math.cos(ang)).toFixed(3),lng:+(p.lng+r*Math.sin(ang)).toFixed(3)}));
+    });
+  });
+  return out;
+}
+function factoryIcon(color){
+  return L.divIcon({className:"map-factory",html:`<span class="map-factory-pin" style="background:${color}"></span>`,iconSize:[16,16],iconAnchor:[8,8],popupAnchor:[0,-8]});
+}
+
 R.map=()=>{const locked=!canViewCatalog();
-  bar("Sled Picker Map",{back:true,sub:locked?"Preview · members can use the map":"Where picked sleds were found · demo"});tab("makers");
-  const userPins=locked?[]:allSleds().filter(s=>s.userAdded&&(s.shared||isOwn(s))&&s.lat!=null&&s.locType!=="na").map(s=>{const key=mapKeyForSled(s);return key?Object.assign({key,fromUser:true},s):null}).filter(Boolean);
+  bar("Sled Picker Map",{back:true,sub:locked?"Preview · members can use the map":"Manufacturer towns and posted sleds · town level only"});tab("makers");
+  const makerPins=MAKERS.map(m=>{const pl=makerPlace(m);return pl?Object.assign({kind:"maker",id:m.id,name:disp(m),years:m.years||"",models:m.models||"",color:makerPinColor(m.id)},pl):null}).filter(Boolean);
+  const sledPinsRaw=locked?[]:postedSledPins().map(s=>Object.assign({kind:"sled"},s));
   const demo=window.MAP_DEMO||{count:200,label:"Demo — 200 sample pins, not real finds.",makers:["fflyer","firefly","yclipper","paris","snw","acme","autowheel","garton","pratt","kal"]};
-  const demoKeys=new Set(demo.makers||[]);
-  const NE_BOUNDS=[[39.7,-80.55],[47.45,-66.95]];
-  const showNE=m=>{if(m&&m.fitBounds)m.fitBounds(NE_BOUNDS,{padding:[16,16],maxZoom:7,animate:false})};
   const CC_BOUNDS={US:[[24.5,-125],[49.5,-66.9]],CA:[[41.7,-141],[70,-52.6]],GB:[[49.8,-8.7],[60.9,1.8]],IE:[[51.3,-10.7],[55.45,-5.9]],NA:[[24.5,-141],[70,-52.6]],UKI:[[49.8,-10.7],[60.9,1.8]]};
-  let mcc="",mtype="";
+  let mcc="",mtype="",showMakers=true,showSleds=true,showSample=false;
+  const allPts=()=>makerPins.map(p=>[p.lat,p.lng]).concat(sledPinsRaw.map(p=>[p.lat,p.lng]));
+  const fitDefault=m=>{
+    const pts=allPts();
+    if(pts.length&&m&&m.fitBounds)m.fitBounds(L.latLngBounds(pts).pad(.18),{padding:[24,24],maxZoom:6,animate:false});
+    else if(m&&m.fitBounds)m.fitBounds(CC_BOUNDS.US,{padding:[16,16],maxZoom:5,animate:false});
+  };
   setTimeout(()=>{
     if(!window.L){$("#map").innerHTML='<p class="pad small">Map library could not load (offline?).</p>';return}
     const map=L.map("map",{worldCopyJump:true,zoomControl:!locked,attributionControl:true,dragging:!locked,scrollWheelZoom:!locked,doubleClickZoom:!locked,boxZoom:!locked,keyboard:!locked,touchZoom:!locked,maxZoom:11});
-    showNE(map);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:11,attribution:"© OpenStreetMap contributors"}).addTo(map);
     const layer=L.layerGroup().addTo(map);
-    const selected=()=>locked?[...demoKeys]:[...document.querySelectorAll(".map-mks input:checked")].map(i=>i.value);
+    const typeOk=p=>{if(!mtype)return true;return typeOf(p)===mtype};
     const draw=()=>{
       layer.clearLayers();
-      const on=new Set(selected());
-      const typeOk=p=>{if(!mtype)return true;if(typeOf(p)===mtype)return true;if(p.fromUser||p.id)return typeOf(p)===mtype;const ent=mapByKey(p.key),mk=ent&&ent.id&&M(ent.id);return !!(mk&&String(mk.type||"").toLowerCase().includes(mtype.toLowerCase())&&mtype!=="Flexy Racer")};
-      const extra=mtype?allSleds().filter(s=>(s.shared||isOwn(s))&&s.lat!=null&&s.locType!=="na"&&typeOf(s)===mtype&&(!mcc||ccOf(s)===mcc)).map(s=>{const key=mapKeyForSled(s)||("user-"+s.id);return Object.assign({key,fromUser:!!s.userAdded,typePin:true},s)}):[];
-      const pins=(mcc&&mcc!=="US"?[]:(window.SAMPLE_MAP_PINS||[])).filter(p=>on.has(p.key)).filter(typeOk).map(p=>Object.assign({sample:true},p))
-        .concat(userPins.filter(p=>on.has(p.key)&&(!mcc||ccOf(p)===mcc)&&typeOk(p)))
-        .concat(extra.filter(p=>!userPins.some(u=>u.id===p.id)));
-      const counts={};
-      pins.forEach(p=>{
-        const ent=mapByKey(p.key), color=ent?ent.color:"#555", name=ent?ent.label:p.key;
-        counts[p.key]=(counts[p.key]||0)+1;
-        const isHome=!!p.home;
-        const c=L.circleMarker([p.lat,p.lng],{radius:isHome?11:7,weight:2,color:"#fff",fillColor:color,fillOpacity:.92,interactive:!locked});
-        if(!locked){
-          const html=p.fromUser
-            ? `<div class="mp-card"><a href="#/sled/${p.id}"><div class="mp-ph" style="background-image:url('${p.img||(p.imgs&&p.imgs[0])||""}')"></div></a><b>${esc(mk(p))}</b><br>${esc(p.model)} · Est. ${esc(p.years||"Unknown")}<br><span>📍 ${esc(p.town||"")} · your post</span><br><a href="#/sled/${p.id}">Open →</a></div>`
-            : `<div class="mp-card"><span class="sample-tag">SAMPLE</span>${isHome?' <span class="sample-tag" style="background:#e5efe9;color:var(--pine);border-color:#bcd3c5">Company home</span>':""}<br><b>${esc(name)}</b><br>${p.model?esc(p.model)+" · ":""}Est. ${esc(p.years)}<br><span>${esc(p.town)} · ZIP ${esc(p.zip)}</span><br><span>Sample pin — not a real find.${isHome?" Auto-Wheel Coaster home: North Tonawanda, NY.":""}</span></div>`;
-          c.bindPopup(html,{maxWidth:240});
-        }
-        layer.addLayer(c);
-      });
-      const rows=MAP_MAKERS.filter(m=>counts[m.key]).map(m=>`<span class="map-leg-i"><i style="background:${m.color}"></i>${esc(m.short)} ${counts[m.key]}</span>`).join("");
-      const el=$("#mlegend");if(el)el.innerHTML=rows||'<span class="muted">No makers selected</span>';
-      const n=pins.length, shownSample=pins.filter(x=>x.sample).length, mc=$("#mcount");
-      if(mc)mc.textContent=n+" pin"+(n===1?"":"s")+" shown · "+on.size+" maker"+(on.size===1?"":"s")+(shownSample?` · ${shownSample} sample`:"");
+      let nM=0,nS=0,nD=0;
+      if(showMakers){
+        spreadPins(makerPins).forEach(p=>{
+          const mk=L.marker([p.lat,p.lng],{icon:factoryIcon(p.color),interactive:!locked,keyboard:!locked,zIndexOffset:100});
+          if(!locked){
+            const more=p.all&&p.all.length>1?`<br><span>Also listed: ${esc(p.all.filter(t=>t!==p.town).join("; "))}</span>`:"";
+            mk.bindPopup(`<div class="mp-card"><span class="map-kind maker">Manufacturer</span><br><b>${esc(p.name)}</b><br><span>📍 ${esc(p.town)}</span>${p.years?`<br>${esc(p.years)}`:""}${more}<br><a href="#/maker/${p.id}">Open profile →</a></div>`,{maxWidth:260});
+          }
+          layer.addLayer(mk);nM++;
+        });
+      }
+      if(!locked&&showSleds){
+        spreadPins(sledPinsRaw.filter(p=>(!mcc||ccOf(p)===mcc)&&typeOk(p))).forEach(p=>{
+          const color=sledColor(p);
+          const c=L.circleMarker([p.lat,p.lng],{radius:8,weight:2,color:"#fff",fillColor:color,fillOpacity:.92,interactive:true});
+          const who=isOwn(p)?"your post":(p.user?"@"+p.user:"");
+          c.bindPopup(`<div class="mp-card">${p.img||(p.imgs&&p.imgs[0])?`<a href="#/sled/${p.id}"><div class="mp-ph" style="background-image:url('${p.img||p.imgs[0]}')"></div></a>`:""}<span class="map-kind sled">Posted sled</span><br><b>${esc(mk(p))}</b><br>${esc(p.model||"Sled")} · Est. ${esc(p.years||"Unknown")}<br><span>📍 ${esc(p.town||"")} ${who?("· "+esc(who)):""}</span><br><a href="#/sled/${p.id}">Open →</a></div>`,{maxWidth:240});
+          layer.addLayer(c);nS++;
+        });
+      }
+      if(!locked&&showSample){
+        const samples=(mcc&&mcc!=="US"?[]:(window.SAMPLE_MAP_PINS||[])).filter(typeOk);
+        samples.forEach(p=>{
+          const ent=mapByKey(p.key), color=ent?ent.color:"#555";
+          const c=L.circleMarker([p.lat,p.lng],{radius:6,weight:1,color:"#fff",fillColor:color,fillOpacity:.55,interactive:true});
+          c.bindPopup(`<div class="mp-card"><span class="sample-tag">SAMPLE</span><br><b>${esc(ent?ent.label:p.key)}</b><br>${p.model?esc(p.model)+" · ":""}Est. ${esc(p.years)}<br><span>${esc(p.town)} · ZIP ${esc(p.zip)}</span><br><span>Sample pin — not a real find.</span></div>`,{maxWidth:240});
+          layer.addLayer(c);nD++;
+        });
+      }
+      const el=$("#mlegend");
+      if(el) el.innerHTML=`<span class="map-leg-i"><i class="map-leg-factory"></i>Manufacturers ${nM}</span><span class="map-leg-i"><i></i>Posted sleds ${nS}</span>`+(nD?`<span class="map-leg-i"><i style="opacity:.55"></i>Sample finds ${nD}</span>`:"");
+      const mc=$("#mcount");
+      if(mc) mc.textContent=(nM+nS+nD)+" pin"+(nM+nS+nD===1?"":"s")+" shown"+(nD?` · ${nD} sample`:"");
     };
     if(!locked){
-      document.querySelectorAll(".map-mks input").forEach(i=>i.onchange=draw);
-      $("#mapdemo").onclick=()=>{document.querySelectorAll(".map-mks input").forEach(i=>i.checked=demoKeys.has(i.value));draw()};
-      $("#mapall").onclick=()=>{document.querySelectorAll(".map-mks input").forEach(i=>i.checked=true);draw()};
-      $("#mapnone").onclick=()=>{document.querySelectorAll(".map-mks input").forEach(i=>i.checked=false);draw()};
+      const box=(id,fn)=>{const el=$(id);if(el)el.onchange=()=>{fn(!!el.checked);draw()}};
+      box("#lymakers",v=>showMakers=v);
+      box("#lysleds",v=>showSleds=v);
+      box("#lysample",v=>showSample=v);
       const fit=b=>map.fitBounds(b,{padding:[16,16],maxZoom:9,animate:false});
-      document.querySelectorAll("#mcc [data-cc]").forEach(b=>b.onclick=()=>{mcc=b.dataset.cc;document.querySelectorAll("#mcc [data-cc]").forEach(x=>x.classList.toggle("on",x===b));draw();if(mcc)fit(CC_BOUNDS[mcc]);else showNE(map)});
+      document.querySelectorAll("#mcc [data-cc]").forEach(b=>b.onclick=()=>{mcc=b.dataset.cc;document.querySelectorAll("#mcc [data-cc]").forEach(x=>x.classList.toggle("on",x===b));draw();if(mcc)fit(CC_BOUNDS[mcc]);else fitDefault(map)});
       document.querySelectorAll("#mtype [data-type]").forEach(b=>b.onclick=()=>{mtype=b.dataset.type;document.querySelectorAll("#mtype [data-type]").forEach(x=>x.classList.toggle("on",x===b));draw()});
-      document.querySelectorAll("#mview [data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==="ne")showNE(map);else if(v==="mine"){const pts=userPins.filter(p=>!mcc||ccOf(p)===mcc).map(p=>[p.lat,p.lng]);if(pts.length)fit(L.latLngBounds(pts).pad(.3));else toast("None of your sleds have a map pin yet")}else fit(CC_BOUNDS[v])});
+      document.querySelectorAll("#mview [data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==="mine"){const pts=sledPinsRaw.filter(p=>isOwn(p)&&(!mcc||ccOf(p)===mcc)).map(p=>[p.lat,p.lng]);if(pts.length)fit(L.latLngBounds(pts).pad(.3));else toast("None of your sleds have a map pin yet")}else if(v==="makers"){const pts=makerPins.map(p=>[p.lat,p.lng]);if(pts.length)fit(L.latLngBounds(pts).pad(.18));}else fit(CC_BOUNDS[v])});
     }else{
       const prev=$("#mapPreview");if(prev)prev.onclick=()=>{setRole("premium");toast("Demo role: Paid member");route()};
     }
-    draw();setTimeout(()=>{map.invalidateSize();showNE(map)},50);
+    draw();setTimeout(()=>{map.invalidateSize();fitDefault(map)},50);
   });
-  const banner=`<div class="map-banner">${esc(demo.label||"Demo — 200 sample pins, not real finds.")}</div>`;
   const legend=`<div id="mlegend" class="map-legend"></div>`;
-  if(locked)return `${banner}
-    <p class="legend">A map of where picked sleds were found. This Northeast demo (Maine through Pennsylvania) has 200 sample pins across ten makers, at town / ZIP level only. They are not real finds.</p>
+  const intro=`<p class="legend">Manufacturer pins sit at the town listed for each company. Posted-sled pins sit at the town or ZIP the owner entered — never a street address. Pins are coloured by maker when a colour is on file.</p>`;
+  if(locked)return `${intro}
     ${legend}
     <div class="map-stage">
       <div id="map" class="mapbox"></div>
@@ -917,22 +1000,21 @@ R.map=()=>{const locked=!canViewCatalog();
       <div class="map-lock-card">
         <div class="gl">🔒</div>
         <b>The Sled Picker Map is for members</b>
-        <p>${lapsed()?"Renew to pan, zoom and open pins.":"Join to pan, zoom and open pins. This preview shows the Northeast demo."}</p>
+        <p>${lapsed()?"Renew to pan, zoom and open pins.":"Join to pan, zoom and open pins. This preview shows manufacturer towns."}</p>
         <a class="btn gold" href="#/upgrade">${lapsed()?"Renew membership · $15/yr":"Join · $15/yr"}</a>
         <button type="button" class="btn" id="mapPreview">Try the demo as Premium</button>
       </div>
     </div>`;
-  return `${banner}
-    <p class="legend">A map of where picked sleds were found. Use the 25 black-list makers to colour-code and filter the pins, or filter by sled type (including Flexy Racer). This Northeast demo (Maine through Pennsylvania) has exactly 200 sample pins across ten makers, at town / ZIP level only — never a street address. They are not real finds. Fire Fly and Yankee Clipper are listed separately from Flexible Flyer.</p>
-    <div class="map-actions"><button type="button" class="btn sm" id="mapdemo">Demo 10 makers</button><button type="button" class="btn sm" id="mapall">All 25</button><button type="button" class="btn sm" id="mapnone">Clear</button><span id="mcount" class="muted"></span></div>
+  return `${intro}
+    <div class="map-actions map-layers"><label class="map-mk"><input type="checkbox" id="lymakers" checked><i class="map-leg-factory"></i>Manufacturers</label><label class="map-mk"><input type="checkbox" id="lysleds" checked><i></i>Posted sleds</label><label class="map-mk"><input type="checkbox" id="lysample"><i style="opacity:.55"></i>Sample finds (demo)</label><span id="mcount" class="muted"></span></div>
     <div class="chips" id="mcc" style="padding-top:0"><button type="button" class="chip on" data-cc="">All countries</button>${Object.keys(COUNTRIES).map(k=>`<button type="button" class="chip" data-cc="${k}">${COUNTRIES[k].flag} ${COUNTRIES[k].short}</button>`).join("")}</div>
     <div class="chips" id="mtype" style="padding-top:0"><button type="button" class="chip on" data-type="">All types</button>${SLED_TYPES.map(t=>`<button type="button" class="chip" data-type="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-    <div class="map-actions" id="mview"><span class="muted" style="font-size:.72rem">View:</span><button type="button" class="btn sm" data-v="ne">Northeast US</button><button type="button" class="btn sm" data-v="NA">North America</button><button type="button" class="btn sm" data-v="UKI">UK &amp; Ireland</button><button type="button" class="btn sm" data-v="mine">My pins</button></div>
-    <div class="map-mks">${MAP_MAKERS.map(m=>`<label class="map-mk"><input type="checkbox" value="${m.key}" ${demoKeys.has(m.key)?"checked":""}><i style="background:${m.color}"></i>${esc(m.short)}</label>`).join("")}</div>
+    <div class="map-actions" id="mview"><span class="muted" style="font-size:.72rem">View:</span><button type="button" class="btn sm" data-v="makers">All manufacturers</button><button type="button" class="btn sm" data-v="NA">North America</button><button type="button" class="btn sm" data-v="UKI">UK &amp; Ireland</button><button type="button" class="btn sm" data-v="mine">My sleds</button></div>
     ${legend}
     <div id="map" class="mapbox"></div>
-    <p class="legend" style="padding-bottom:16px">Sleds you add in this browser with a town (US, Canada, UK or Ireland) and a black-list maker also appear, marked as your post. Dots sit at the town, never a street address; if the town can't be found the dot goes at the state, province or county centre, or the sled is saved without a dot. Green-list, unknown and custom makers stay off this map for now.</p>`;
+    <p class="legend" style="padding-bottom:16px">Town level only: the map never shows a street address. Makers with an unknown or unplaced area are left off. Sample finds are optional demo pins, not real posts.</p>`;
 };
+
 
 R.mphotos=(arg)=>{const [mid,idx]=String(arg).split(",");const m=M(mid),x=m&&models(m)[+idx];if(!x)return R.makers();
   const ok=canViewCatalog()||(isFree(m)&&+idx<(window.FREE_GALLERY_COUNT||5));if(!ok)return R.upgrade("Extra model photos are part of Premium.");
