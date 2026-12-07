@@ -70,7 +70,8 @@ window.MAKERS_RAW = [
 [60,"Bent Rung Ladder & Mfg. Co.","Steerable runner sled, cots, ladders","1891–1929 (sleds by 1925)","Steering sleds (catalog name unknown)","Indiana, PA",false],
 [61,"Rumsey Manufacturing Co.","Continuous tubular steel hand sled","1886–1898 (sled 1892–1893)","Youth's Companion Hand Sled","Detroit (Hamtramck), MI",false],
 [62,"Flierl Products Co.","Single-runner prone snow coaster","c. 1937–1940","Mono-Ski","Buffalo, NY (1353 Genesee Street)",false],
-[63,"Sherwood Bros. Mfg. Co.","Runner sled / coaster wagons","1914–1926","Auto Bob, Speeder, Steeroplane","Canastota, NY",false]
+[63,"Sherwood Bros. Mfg. Co.","Runner sled / coaster wagons","1914–1926","Auto Bob, Speeder, Steeroplane","Canastota, NY",false],
+[64,"Cornwall Co.","Steerable runner sled","","Bendex Racer, Mini Bendex Racer","York, PA",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
@@ -591,7 +592,15 @@ window.PROFILES = {
  "A collector's book says William E. Sherwood patented the Auto Bob in 1914, and dates the Speeder to 1915 and the Steeroplane to 1919; Jonathan Spangler identifies his Sherwood sled as the Auto Bob.",
  "The 1920 catalog billed the firm as “Manufacturers of Sleds and Coaster-Wagons.”",
  "Sherwood was one of four companies held by the Watson Products Corp. of Canastota (1919–1926), alongside the Watson Wagon Co.",
- "On February 12, 1926, creditors petitioned the company into bankruptcy, saying it had never paid them for lumber, and the collector's book says Sherwood Brothers closed in 1926."]}
+ "On February 12, 1926, creditors petitioned the company into bankruptcy, saying it had never paid them for lumber, and the collector's book says Sherwood Brothers closed in 1926."]},
+64:{head:"Cornwall Co. · York, Pennsylvania",
+ text:[
+ "The Cornwall Co. of York, Pennsylvania, made the Bendex Racer, a steering sled sold in a full-size model and a smaller Mini Bendex Racer.",
+ "Its sleds are stamped \"Made by Cornwall Co., York, PA.\"",
+ "The Bendex Racer was built on the design of William Henry Elfreth of Westtown, Pennsylvania, a patent attorney who wrote the 1913 treatise Patents, Copyrights, and Trade-Marks.",
+ "Elfreth applied for his sled patent on August 22, 1925, and U.S. Patent 1,711,017 was granted on April 30, 1929.",
+ "He signed the patent drawings as both inventor and attorney.",
+ "The patent covers a sled steered by bending its runners, in both a fixed version and a folding version whose runners tuck flat beneath the deck."]}
 };
 
 
