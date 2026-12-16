@@ -4,6 +4,8 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const MAKERS=window.MAKERS_RAW.map(r=>({id:r[0],name:r[1],type:r[2],years:r[3],models:r[4],area:r[5],book:r[6],p:window.PROFILES[r[0]]||null}));
 const M=id=>MAKERS.find(m=>m.id==id);
 const FREE=window.FREE_MAKERS||{};
+// Premium (subscription-only) makers are listed A to Z by display name, ignoring a leading "The" or quote mark (Jonathan, 16 Dec 2026).
+const alphaKey=s=>String(s).replace(/^[^\p{L}\p{N}]+/u,"").replace(/^the\s+/i,"");
 const isFree=m=>!!m&&Object.prototype.hasOwnProperty.call(FREE,m.id);
 const disp=m=>m?(FREE[m.id]||(window.MAKER_LABELS||{})[m.id]||m.name):"Unknown maker";
 // Matrix #2 is split into two maker choices (Jonathan, 19 Nov 2026): Fire Fly and Yankee Clipper.
@@ -516,7 +518,7 @@ R.sled=id=>{const s=allSleds().find(x=>x.id==id);if(!s)return R.home();const m=+
 R.makers=()=>{bar("Makers",{sub:MAKERS.length+" American sled companies",act:'<a class="act" href="#/map" aria-label="Sled Picker Map">🗺</a>'});tab("makers");
   setTimeout(()=>{const i=$("#mq");i.oninput=()=>{const q=i.value.toLowerCase();document.querySelectorAll(".mrow").forEach(r=>r.style.display=r.dataset.s.includes(q)?"":"none")}});
   const row=m=>`<a class="mrow" href="#/maker/${m.id}" data-s="${esc((disp(m)+" "+m.name+" "+m.area+" "+m.models+" "+(companyOf(m)?companyOf(m).name+" "+companyOf(m).brands.map(b=>b.name).join(" "):"")).toLowerCase())}"><span class="num">${m.id}</span><span class="tx"><div class="n">${esc(disp(m))}</div><div class="d"><span class="dot ${m.book?"blk":"grn"}"></span>${esc(m.area||"Location unknown")}${m.years?" · "+esc(m.years):""}</div>${companyOf(m)?`<div class="d co">Brand of ${esc(companyOf(m).name)}</div>`:""}</span>${isFree(m)?'<span class="free-pill">Free</span>':(canViewCatalog()?'<span class="lk">›</span>':'<span class="lk">🔒</span>')}</a>`;
-  const free=MAKERS.filter(isFree),rest=MAKERS.filter(m=>!isFree(m));
+  const free=MAKERS.filter(isFree),rest=MAKERS.filter(m=>!isFree(m)).sort((x,y)=>alphaKey(disp(x)).localeCompare(alphaKey(disp(y)),"en",{sensitivity:"base"}));
   return `<div class="search"><span>⌕</span><input id="mq" placeholder="Search ${MAKERS.length} makers, towns, models"></div>
   <p class="legend"><span class="dot blk"></span>Listed in Joan Palicia's books &nbsp; <span class="dot grn"></span>Jonathan Spangler's finds</p>
   <p class="legend" style="margin-top:8px;font-weight:600;color:var(--ink-soft)">${free.length} free makers · ${rest.length} premium</p>

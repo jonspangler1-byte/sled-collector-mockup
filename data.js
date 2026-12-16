@@ -71,7 +71,8 @@ window.MAKERS_RAW = [
 [61,"Rumsey Manufacturing Co.","Continuous tubular steel hand sled","1886–1898 (sled 1892–1893)","Youth's Companion Hand Sled","Detroit (Hamtramck), MI",false],
 [62,"Flierl Products Co.","Single-runner prone snow coaster","c. 1937–1940","Mono-Ski","Buffalo, NY (1353 Genesee Street)",false],
 [63,"Sherwood Bros. Mfg. Co.","Runner sled / coaster wagons","1914–1926","Auto Bob, Speeder, Steeroplane","Canastota, NY",false],
-[64,"Cornwall Co.","Steerable runner sled","","Bendex Racer, Mini Bendex Racer","York, PA",false]
+[64,"Cornwall Co.","Steerable runner sled","","Bendex Racer, Mini Bendex Racer","York, PA",false],
+[65,"Kaywood Corporation","Steerable runner sled","mid-1930s–1950s (sleds c. 1937–early 1942)","Fleet Arrow","Benton Harbor, MI",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
@@ -600,7 +601,17 @@ window.PROFILES = {
  "The Bendex Racer was built on the design of William Henry Elfreth of Westtown, Pennsylvania, a patent attorney who wrote the 1913 treatise Patents, Copyrights, and Trade-Marks.",
  "Elfreth applied for his sled patent on August 22, 1925, and U.S. Patent 1,711,017 was granted on April 30, 1929.",
  "He signed the patent drawings as both inventor and attorney.",
- "The patent covers a sled steered by bending its runners, in both a fixed version and a folding version whose runners tuck flat beneath the deck."]}
+ "The patent covers a sled steered by bending its runners, in both a fixed version and a folding version whose runners tuck flat beneath the deck."]},
+65:{head:"Kaywood Corporation · Benton Harbor, Michigan · mid-1930s–1950s",
+ text:[
+ "Kaywood Corporation was founded in the mid-1930s by inventor Glenn L. Sherwood, who served as its president, at its plant on Milton Street in Benton Harbor, Michigan.",
+ "Kaywood was a diversified light-manufacturing and woodworking firm, making Venetian blind hardware, the Kaywood light farm tractor, automotive and mechanical accessories, and milled wood products.",
+ "Its sleds were varnished hardwood steering sleds sold under the Fleet Arrow name, and more than 15,000 were built for a national mail-order catalog house.",
+ "The Fleet Arrow was built on the steering chassis of Sherwood's U.S. Patent 2,199,680, filed April 22, 1937, and granted May 7, 1940, which linked a pivoted front steering bar by twin tie-rods to flexible forward runner extensions.",
+ "The Fleet Arrow appeared in two main deck designs: an early version with a sharper, arrow-shaped nose, and a later production version with a streamlined oval deck.",
+ "Fleet Arrow sleds are often stamped Benton Harbor, Mich., rather than with the Kaywood name.",
+ "Sled production ended permanently in early 1942, when wartime steel restrictions banned steel for civilian sleds, and it was not resumed after the war.",
+ "Kaywood continued making Venetian blind hardware and other light-manufactured goods in Benton Harbor after the war, then wound down its operations and dissolved in the 1950s."]}
 };
 
 
@@ -765,7 +776,7 @@ window.TOWN_COORDS = {
  "seymour, in":[38.96,-85.89],"adams, ma":[42.62,-73.12],"woodstock, vt":[43.60,-72.55],"rochester, ny":[43.16,-77.62],
  "trenton, nj":[40.22,-74.77],"fennimore, wi":[42.98,-90.66],"harrisburg, pa":[40.27,-76.89],"montrose, pa":[41.83,-75.88],
  "canton, oh":[40.80,-81.37],"deposit, ny":[42.06,-75.43],"wabash, in":[40.80,-85.82],"terre haute, in":[39.47,-87.41],
- "elizabethtown, pa":[40.15,-76.60],"indiana, pa":[40.62,-79.15],"canastota, ny":[43.08,-75.75],"mount jewett, pa":[41.73,-78.64],
+ "elizabethtown, pa":[40.15,-76.60],"indiana, pa":[40.62,-79.15],"canastota, ny":[43.08,-75.75],"benton harbor, mi":[42.12,-86.45],"mount jewett, pa":[41.73,-78.64],
  "new richmond, wi":[45.12,-92.54],"west point, ms":[33.61,-88.65],"olney, il":[38.73,-88.08],"nyc":[40.71,-74.01],
  "new york city, ny":[40.71,-74.01],"st. paul, mn":[44.95,-93.09]
 };
