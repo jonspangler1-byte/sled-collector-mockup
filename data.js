@@ -72,7 +72,8 @@ window.MAKERS_RAW = [
 [62,"Flierl Products Co.","Single-runner prone snow coaster","c. 1937–1940","Mono-Ski","Buffalo, NY (1353 Genesee Street)",false],
 [63,"Sherwood Bros. Mfg. Co.","Runner sled / coaster wagons","1914–1926","Auto Bob, Speeder, Steeroplane","Canastota, NY",false],
 [64,"Cornwall Co.","Steerable runner sled","","Bendex Racer, Mini Bendex Racer","York, PA",false],
-[65,"Kaywood Corporation","Steerable runner sled","mid-1930s–1950s (sleds c. 1937–early 1942)","Fleet Arrow","Benton Harbor, MI",false]
+[65,"Kaywood Corporation","Steerable runner sled","mid-1930s–1950s (sleds c. 1937–early 1942)","Fleet Arrow","Benton Harbor, MI",false],
+[66,"United States Plywood Corporation","Towed water sled / aquaplane","1919–1967 (water sleds late 1940s–1950s)","Shweega-Mama","New York, NY",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
@@ -611,7 +612,17 @@ window.PROFILES = {
  "The Fleet Arrow appeared in two main deck designs: an early version with a sharper, arrow-shaped nose, and a later production version with a streamlined oval deck.",
  "Fleet Arrow sleds are often stamped Benton Harbor, Mich., rather than with the Kaywood name.",
  "Sled production ended permanently in early 1942, when wartime steel restrictions banned steel for civilian sleds, and it was not resumed after the war.",
- "Kaywood continued making Venetian blind hardware and other light-manufactured goods in Benton Harbor after the war, then wound down its operations and dissolved in the 1950s."]}
+ "Kaywood continued making Venetian blind hardware and other light-manufactured goods in Benton Harbor after the war, then wound down its operations and dissolved in the 1950s."]},
+66:{head:"United States Plywood Corporation · New York, New York · 1919–1967",
+ text:[
+ "United States Plywood Corporation, commonly called U.S. Plywood, was founded in 1919 by Lawrence Ottinger in New York City, New York, as a retail and wholesale plywood distributor, and it later expanded into manufacturing mills across the Pacific Northwest, South Carolina, and the Midwest.",
+ "It became one of the largest plywood and forest-products firms of the 20th century, known for its Weldwood brand of waterproof, marine-grade, and molded plywood, and it also supplied Weldwood Royal Marine Plywood to boatbuilders, made molded-plywood aircraft and PT-boat components during World War II, and produced architectural paneling, doors, and adhesives.",
+ "In the late 1940s and 1950s, to demonstrate the strength and waterproof durability of its Weldwood marine plywood, the company built specialty towed water toboggans and aquaplanes.",
+ "Only one sled stamped with the company name has been located, a twin-pontoon marine plywood water sled stenciled SHWEEGA-MAMA / UNITED STATES PLYWOOD / PAT. PENDING.",
+ "The Shweega-Mama has a top deck with four routed hand-hold slots, H-shaped non-slip grit traction strips near the tail, and a heavy curved steel front tow bail, and its underside rides on wide marine-plywood planing boards fitted with extruded aluminum tracking fins at the rear.",
+ "No granted patent for this sled has been located under the Shweega-Mama name or assigned to United States Plywood Corporation.",
+ "On February 28, 1967, United States Plywood Corporation merged with Champion Papers, Inc. to form U.S. Plywood–Champion Papers, Inc., which was rebranded as Champion International Corporation in 1972.",
+ "In 2000, Champion International was acquired by International Paper Company, bringing the corporate lineage of U.S. Plywood to a close."]}
 };
 
 
