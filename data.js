@@ -73,7 +73,8 @@ window.MAKERS_RAW = [
 [63,"Sherwood Bros. Mfg. Co.","Runner sled / coaster wagons","1914–1926","Auto Bob, Speeder, Steeroplane","Canastota, NY",false],
 [64,"Cornwall Co.","Steerable runner sled","","Bendex Racer, Mini Bendex Racer","York, PA",false],
 [65,"Kaywood Corporation","Steerable runner sled","mid-1930s–1950s (sleds c. 1937–early 1942)","Fleet Arrow","Benton Harbor, MI",false],
-[66,"United States Plywood Corporation","Towed water sled / aquaplane","1919–1967 (water sleds late 1940s–1950s)","Shweega-Mama","New York, NY",false]
+[66,"United States Plywood Corporation","Towed water sled / aquaplane","1919–1967 (water sleds late 1940s–1950s)","Shweega-Mama","New York, NY",false],
+[67,"Angle Steel Sled Company","Steel hand sled","by 1906","High Grade Steel Hand Sleds (children's sleds, coasting sleds, bob sleds, combination sled wagons)","Kalamazoo, MI",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
@@ -622,7 +623,17 @@ window.PROFILES = {
  "The Shweega-Mama has a top deck with four routed hand-hold slots, H-shaped non-slip grit traction strips near the tail, and a heavy curved steel front tow bail, and its underside rides on wide marine-plywood planing boards fitted with extruded aluminum tracking fins at the rear.",
  "No granted patent for this sled has been located under the Shweega-Mama name or assigned to United States Plywood Corporation.",
  "On February 28, 1967, United States Plywood Corporation merged with Champion Papers, Inc. to form U.S. Plywood–Champion Papers, Inc., which was rebranded as Champion International Corporation in 1972.",
- "In 2000, Champion International was acquired by International Paper Company, bringing the corporate lineage of U.S. Plywood to a close."]}
+ "In 2000, Champion International was acquired by International Paper Company, bringing the corporate lineage of U.S. Plywood to a close."]},
+67:{head:"Angle Steel Sled Company · Kalamazoo, Michigan · by 1906",
+ text:[
+ "Angle Steel Sled Company was an early 20th-century Michigan maker of high-grade steel hand sleds.",
+ "The names of its founders and officers are not known, and the company is recorded in Kalamazoo County by 1906.",
+ "It made children's sleds, coasting sleds, bob sleds, and combination sled wagons, built with angle steel frames and runners.",
+ "Surviving dealer foldout mailers advertising “High Grade Steel Hand Sleds,” including one sent to the hardware dealers Braley & Noxon in New York, show blue sled designs with labeled dimensions.",
+ "The company sold its sleds directly to the sporting-goods and hardware trade.",
+ "Historical records and dealer advertising list the company in Kalamazoo, Michigan, and The Sporting Goods Trade Directory lists it as “Angle Steel Sled Co., Otsego, Mich.”",
+ "Angle Steel Sled Company is a separate firm from the Kalamazoo Sled Company of Kalamazoo, Michigan, and from the Angle Steel Stool Company of Plainwell and Otsego, Michigan, which made industrial steel stools with wooden seats.",
+ "The company's founding year is not known, and no public record gives the year or cause of its closure."]}
 };
 
 
