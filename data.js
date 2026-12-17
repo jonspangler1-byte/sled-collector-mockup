@@ -74,7 +74,8 @@ window.MAKERS_RAW = [
 [64,"Cornwall Co.","Steerable runner sled","","Bendex Racer, Mini Bendex Racer","York, PA",false],
 [65,"Kaywood Corporation","Steerable runner sled","mid-1930s–1950s (sleds c. 1937–early 1942)","Fleet Arrow","Benton Harbor, MI",false],
 [66,"United States Plywood Corporation","Towed water sled / aquaplane","1919–1967 (water sleds late 1940s–1950s)","Shweega-Mama","New York, NY",false],
-[67,"Angle Steel Sled Company","Steel hand sled","by 1906","High Grade Steel Hand Sleds (children's sleds, coasting sleds, bob sleds, combination sled wagons)","Kalamazoo, MI",false]
+[67,"Angle Steel Sled Company","Steel hand sled","by 1906","High Grade Steel Hand Sleds (children's sleds, coasting sleds, bob sleds, combination sled wagons)","Kalamazoo, MI",false],
+[68,"Gladding Corporation","Runner sled","1816 (sleds late 1960s–1970s)","Gladding-Kalamazoo, Gladding Champion, Champion / Champion Fastback (No. 04, No. 655), Champion Sno-Liner (Models #110, #114), Speedway / Speedaway (Models #840, #854, #856, #860), Speedy","South Otselic, NY",false]
 ];
 
 // ===== Free maker profiles (10) and premium briefs =====
@@ -633,7 +634,19 @@ window.PROFILES = {
  "The company sold its sleds directly to the sporting-goods and hardware trade.",
  "Historical records and dealer advertising list the company in Kalamazoo, Michigan, and The Sporting Goods Trade Directory lists it as “Angle Steel Sled Co., Otsego, Mich.”",
  "Angle Steel Sled Company is a separate firm from the Kalamazoo Sled Company of Kalamazoo, Michigan, and from the Angle Steel Stool Company of Plainwell and Otsego, Michigan, which made industrial steel stools with wooden seats.",
- "The company's founding year is not known, and no public record gives the year or cause of its closure."]}
+ "The company's founding year is not known, and no public record gives the year or cause of its closure."]},
+68:{head:"Gladding Corporation · South Otselic, New York · founded 1816 (sleds late 1960s–1970s)",
+ text:[
+ "Gladding Corporation was a recreational-goods conglomerate based in South Otselic, New York, that owned the Kalamazoo Sled Company and Paris Manufacturing Company and sold runner sleds under the Gladding name in the late 1960s and 1970s.",
+ "It began in 1816 in South Otselic as a rope-making shop founded by John Gladding, and over the nineteenth and early twentieth centuries it grew into B.F. Gladding & Co., a well-known manufacturer of braided fishing lines and cords.",
+ "In the late 1960s the company rebranded as the Gladding Corporation and became a diversified recreational-goods manufacturer, adding marine electronics, camping gear, and marbles (Vitro Agate, acquired in 1969) alongside its fishing lines.",
+ "In 1968 Gladding bought Kalamazoo Sled and Toys, Inc., of Kalamazoo, Michigan, the maker of the Champion line, and ran it as a subsidiary under the name Gladding-Kalamazoo.",
+ "In 1970 Gladding bought Paris Manufacturing Company of South Paris, Maine, founded in 1861 by Henry F. Morton and his wife Lucilla Forbes, and in 1972 it moved Kalamazoo's machinery and sled production east to the South Paris plant.",
+ "Gladding combined the Kalamazoo and Paris product lines, and its 1970s sleds carried Gladding branding such as Gladding-Kalamazoo and Gladding Champion or kept model names from the two factories.",
+ "Its runner sleds included Champion and Champion Fastback (including No. 04 and No. 655), the Champion Sno-Liner racing-style sleds (including Models #110 and #114), Speedway / Speedaway (including Models #840, #854, #856, and #860), first introduced by Paris in 1912, and Speedy, a wood-and-metal steerable sled.",
+ "In the late 1970s Gladding ran into severe financial distress after expanding across too many unrelated industries, and it pulled back from its winter-sports and toy divisions.",
+ "By divesting and liquidating its recreational subsidiaries, the Gladding Corporation ceased to exist as a diversified national conglomerate and returned to its original Upstate New York core, which operates today as Gladding Braided Products, a maker of industrial, commercial, and military braided cords and ropes in South Otselic.",
+ "Gladding ended Kalamazoo's independent operation in 1972, and the South Paris plant closed in 1989 and burned down in February 1990."]}
 };
 
 
@@ -798,7 +811,7 @@ window.TOWN_COORDS = {
  "seymour, in":[38.96,-85.89],"adams, ma":[42.62,-73.12],"woodstock, vt":[43.60,-72.55],"rochester, ny":[43.16,-77.62],
  "trenton, nj":[40.22,-74.77],"fennimore, wi":[42.98,-90.66],"harrisburg, pa":[40.27,-76.89],"montrose, pa":[41.83,-75.88],
  "canton, oh":[40.80,-81.37],"deposit, ny":[42.06,-75.43],"wabash, in":[40.80,-85.82],"terre haute, in":[39.47,-87.41],
- "elizabethtown, pa":[40.15,-76.60],"indiana, pa":[40.62,-79.15],"canastota, ny":[43.08,-75.75],"benton harbor, mi":[42.12,-86.45],"mount jewett, pa":[41.73,-78.64],
+ "elizabethtown, pa":[40.15,-76.60],"indiana, pa":[40.62,-79.15],"canastota, ny":[43.08,-75.75],"benton harbor, mi":[42.12,-86.45],"mount jewett, pa":[41.73,-78.64],"south otselic, ny":[42.65,-75.78],
  "new richmond, wi":[45.12,-92.54],"west point, ms":[33.61,-88.65],"olney, il":[38.73,-88.08],"nyc":[40.71,-74.01],
  "new york city, ny":[40.71,-74.01],"st. paul, mn":[44.95,-93.09]
 };

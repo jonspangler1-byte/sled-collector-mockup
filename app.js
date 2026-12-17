@@ -9,7 +9,7 @@ const alphaKey=s=>String(s).replace(/^[^\p{L}\p{N}]+/u,"").replace(/^the\s+/i,""
 const isFree=m=>!!m&&Object.prototype.hasOwnProperty.call(FREE,m.id);
 const disp=m=>m?(FREE[m.id]||(window.MAKER_LABELS||{})[m.id]||m.name):"Unknown maker";
 // Displayed maker numbers follow the list order: the free makers first (in their existing order), then the
-// Premium makers A to Z, numbered 1-67 without gaps (Jonathan, 17 Dec 2026). Internal ids (links, photos, pins, saved posts) are unchanged.
+// Premium makers A to Z, numbered 1-68 without gaps (Jonathan, 17 Dec 2026). Internal ids (links, photos, pins, saved posts) are unchanged.
 const premiumSorted=()=>MAKERS.filter(m=>!isFree(m)).sort((x,y)=>alphaKey(disp(x)).localeCompare(alphaKey(disp(y)),"en",{sensitivity:"base"}));
 MAKERS.filter(isFree).concat(premiumSorted()).forEach((m,i)=>{m.num=i+1});
 const numOf=m=>m?(m.num||m.id):"";
