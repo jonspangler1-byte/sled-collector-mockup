@@ -8,6 +8,11 @@ const FREE=window.FREE_MAKERS||{};
 const alphaKey=s=>String(s).replace(/^[^\p{L}\p{N}]+/u,"").replace(/^the\s+/i,"");
 const isFree=m=>!!m&&Object.prototype.hasOwnProperty.call(FREE,m.id);
 const disp=m=>m?(FREE[m.id]||(window.MAKER_LABELS||{})[m.id]||m.name):"Unknown maker";
+// Displayed maker numbers follow the list order: the free makers first (in their existing order), then the
+// Premium makers A to Z, numbered 1-66 without gaps (Jonathan, 17 Dec 2026). Internal ids (links, photos, pins, saved posts) are unchanged.
+const premiumSorted=()=>MAKERS.filter(m=>!isFree(m)).sort((x,y)=>alphaKey(disp(x)).localeCompare(alphaKey(disp(y)),"en",{sensitivity:"base"}));
+MAKERS.filter(isFree).concat(premiumSorted()).forEach((m,i)=>{m.num=i+1});
+const numOf=m=>m?(m.num||m.id):"";
 // Matrix #2 is split into two maker choices (Jonathan, 19 Nov 2026): Fire Fly and Yankee Clipper.
 // Stored as maker:2 plus brand. Older row-2 posts with no brand stay "Fire Fly / Yankee Clipper" until someone picks one.
 const SPLIT_BRANDS={"2-ff":{maker:2,brand:"Fire Fly",label:"Fire Fly – Planet Jr / S.L. Allen Co."},"2-yc":{maker:2,brand:"Yankee Clipper",label:"Yankee Clipper – Planet Jr / S.L. Allen Co."}};
@@ -517,8 +522,8 @@ R.sled=id=>{const s=allSleds().find(x=>x.id==id);if(!s)return R.home();const m=+
 };
 R.makers=()=>{bar("Makers",{sub:MAKERS.length+" American sled companies",act:'<a class="act" href="#/map" aria-label="Sled Picker Map">🗺</a>'});tab("makers");
   setTimeout(()=>{const i=$("#mq");i.oninput=()=>{const q=i.value.toLowerCase();document.querySelectorAll(".mrow").forEach(r=>r.style.display=r.dataset.s.includes(q)?"":"none")}});
-  const row=m=>`<a class="mrow" href="#/maker/${m.id}" data-s="${esc((disp(m)+" "+m.name+" "+m.area+" "+m.models+" "+(companyOf(m)?companyOf(m).name+" "+companyOf(m).brands.map(b=>b.name).join(" "):"")).toLowerCase())}"><span class="num">${m.id}</span><span class="tx"><div class="n">${esc(disp(m))}</div><div class="d"><span class="dot ${m.book?"blk":"grn"}"></span>${esc(m.area||"Location unknown")}${m.years?" · "+esc(m.years):""}</div>${companyOf(m)?`<div class="d co">Brand of ${esc(companyOf(m).name)}</div>`:""}</span>${isFree(m)?'<span class="free-pill">Free</span>':(canViewCatalog()?'<span class="lk">›</span>':'<span class="lk">🔒</span>')}</a>`;
-  const free=MAKERS.filter(isFree),rest=MAKERS.filter(m=>!isFree(m)).sort((x,y)=>alphaKey(disp(x)).localeCompare(alphaKey(disp(y)),"en",{sensitivity:"base"}));
+  const row=m=>`<a class="mrow" href="#/maker/${m.id}" data-s="${esc((disp(m)+" "+m.name+" "+m.area+" "+m.models+" "+(companyOf(m)?companyOf(m).name+" "+companyOf(m).brands.map(b=>b.name).join(" "):"")).toLowerCase())}"><span class="num">${numOf(m)}</span><span class="tx"><div class="n">${esc(disp(m))}</div><div class="d"><span class="dot ${m.book?"blk":"grn"}"></span>${esc(m.area||"Location unknown")}${m.years?" · "+esc(m.years):""}</div>${companyOf(m)?`<div class="d co">Brand of ${esc(companyOf(m).name)}</div>`:""}</span>${isFree(m)?'<span class="free-pill">Free</span>':(canViewCatalog()?'<span class="lk">›</span>':'<span class="lk">🔒</span>')}</a>`;
+  const free=MAKERS.filter(isFree),rest=premiumSorted();
   return `<div class="search"><span>⌕</span><input id="mq" placeholder="Search ${MAKERS.length} makers, towns, models"></div>
   <p class="legend"><span class="dot blk"></span>Listed in Joan Palicia's books &nbsp; <span class="dot grn"></span>Jonathan Spangler's finds</p>
   <p class="legend" style="margin-top:8px;font-weight:600;color:var(--ink-soft)">${free.length} free makers · ${rest.length} premium</p>
@@ -548,7 +553,7 @@ R.maker=id=>{const m=M(id);if(!m)return R.makers();const p=m.p,free=isFree(m),P=
   }else{
     body=`<div class="prose"><p class="muted">Free members see the name, place and dates. Premium unlocks the history, model gallery and period ads.</p></div>${lockBox("Premium maker","History, model gallery and period advertisements.")}`;
   }
-  return `<div class="mp-head"><p class="eyebrow">Maker #${m.id} of ${MAKERS.length} ${free?'· <span class="free-pill">Free</span>':""}</p><h1>${esc(disp(m))}</h1>${disp(m)!==m.name?`<div class="small muted">Matrix entry: ${esc(m.name)}</div>`:""}</div>${facts}${brandBox(m)}${body}
+  return `<div class="mp-head"><p class="eyebrow">Maker #${numOf(m)} of ${MAKERS.length} ${free?'· <span class="free-pill">Free</span>':""}</p><h1>${esc(disp(m))}</h1>${disp(m)!==m.name?`<div class="small muted">Matrix entry: ${esc(m.name)}</div>`:""}</div>${facts}${brandBox(m)}${body}
   <h3 class="sec">Collectors' sleds by model</h3>${!canViewCatalog()?databaseGate():(()=>{const G={};allSleds().filter(s=>s.maker==m.id&&(s.shared||isOwn(s))).forEach(s=>{(G[modelKey(s)]=G[modelKey(s)]||[]).push(s)});const ks=Object.keys(G);
     return ks.length?ks.map(k=>{const g=G[k];return `<p class="grp-h"><b>${esc(disp(m))} ${esc(g[0].model)}</b> · ${g.length} collector${g.length==1?"":"s"}</p>${groupList(g)}`}).join(""):'<p class="small muted" style="padding:0 16px">No shared sleds yet.</p>'})()}<div style="height:20px"></div>`;
 };
@@ -557,7 +562,7 @@ R.search=()=>{bar("Search",{back:true,sub:"Makers, models, collectors"});tab("da
     if(!q){out.innerHTML='<p class="legend">Try “Flyer”, “Chicago”, “Speedster”, “Garton” or “Flexy Racer”.</p>';return}
     const mks=makerEntries().filter(e=>(e.label+" "+(e.brand?"":e.m.name+" "+e.m.models)+" "+e.m.area).toLowerCase().includes(q));
     const sl=canViewCatalog()?allSleds().filter(s=>s.shared||s.mine||s.userAdded).filter(s=>(mk(s)+" "+s.model+" "+(s.sledType||"")+" "+s.user+" "+s.years+" "+(s.locType!=="na"?(s.town||"")+" "+COUNTRIES[ccOf(s)].name+" "+(s.region||""):"")).toLowerCase().includes(q)):[];
-    out.innerHTML=`<h3 class="sec">Makers (${mks.length})</h3><div class="list card">${mks.map(({m,label})=>`<a class="mrow" href="#/maker/${m.id}"><span class="num">${m.id}</span><span class="tx"><div class="n">${esc(label)}</div><div class="d">${esc(m.area)} · ${esc(m.models||"")}</div></span>${isFree(m)?'<span class="free-pill">Free</span>':canViewCatalog()?"›":"🔒"}</a>`).join("")||'<div class="mrow">No makers</div>'}</div>
+    out.innerHTML=`<h3 class="sec">Makers (${mks.length})</h3><div class="list card">${mks.map(({m,label})=>`<a class="mrow" href="#/maker/${m.id}"><span class="num">${numOf(m)}</span><span class="tx"><div class="n">${esc(label)}</div><div class="d">${esc(m.area)} · ${esc(m.models||"")}</div></span>${isFree(m)?'<span class="free-pill">Free</span>':canViewCatalog()?"›":"🔒"}</a>`).join("")||'<div class="mrow">No makers</div>'}</div>
     ${canViewCatalog()?`<h3 class="sec">Collectors' sleds (${sl.length})</h3><div class="grid2">${sl.map(s=>`<a class="card tile" href="${tileHref(s)}">${tileTh(s)}<div class="n">${esc(mk(s))}</div><div class="d">${esc(s.model)}${typeOf(s)?" · "+esc(typeOf(s)):""} · ${esc(s.years)}</div><div class="d">@${esc(s.user)}${s.town&&s.locType!=="na"?" · 📍 "+esc(s.town):""}</div></a>`).join("")}</div>`:`<h3 class="sec">Collectors' sleds</h3>${databaseGate()}`}`};
     i.oninput=run;i.value=LS.get("lastq","Paris");run();i.addEventListener("change",()=>LS.set("lastq",i.value))});
   return `<div class="search"><span>⌕</span><input id="q" placeholder="Search makers, models, types (e.g. Flexy Racer), collectors, towns" autofocus></div><div id="res"></div>`;
