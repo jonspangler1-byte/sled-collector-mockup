@@ -517,3 +517,11 @@ table.ins th,table.ins td{border-bottom:1px solid var(--line);padding:6px 4px;te
 .sheet-veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--paper,#fffaf2);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.2)}
 .sheet .row2{margin-top:10px}
+
+/* Photo ID training set (b80) */
+.id-train{margin-top:12px;padding:12px;border:1px solid #d8cfbf;border-radius:12px;background:#fbf7ef;display:flex;flex-direction:column;gap:10px}
+.id-train.hide,.id-tr-status.hide,#idtrnext.hide{display:none}
+.id-tr-status{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:.86rem;line-height:1.4;border:1px solid #d8cfbf;background:#fff}
+.id-tr-status.ok{background:#e6f3e8;border-color:#a9d3b0;color:#1f5a2c}
+.id-tr-status.warn{background:#fdf0d9;border-color:#ecd6a6;color:#7a5413}
+#idtrnext{margin-top:10px}

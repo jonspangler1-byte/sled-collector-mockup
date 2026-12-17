@@ -63,7 +63,7 @@ const iosSafe=html=>{if(!isIosApp()||typeof html!=="string")return html;
 // Photo ID is shown as a preview in the iOS app. The Sled Picker Map is available on web and iOS.
 const IOS_HIDDEN_ROUTES=[];
 const previewBadge='<span class="sample-tag preview-badge">Preview</span>';
-const ID_PREVIEW_NOTE="Preview: photo identification is still in development. Results shown are sample matches, not an analysis of your photo.";
+const ID_PREVIEW_NOTE="Preview: photo identification is still in development. Results shown are sample matches, not an analysis of your photo. Photos you label and save here are stored to train the identifier.";
 const twaPremiumHtml=signedIn=>`<p class="small muted" style="text-align:center">${twaPremiumNote}</p>${signedIn?`<button type="button" class="btn" id="refreshP">${isIosApp()?"Refresh membership":"I've paid, refresh"}</button>`:`<a class="btn" href="#/account">Sign in</a>`}`;
 const canViewAs=()=>!CLOUD||CLOUD.realRole()==="admin";
 const role=()=>{if(CLOUD)return CLOUD.role();const r=LS.get("role",null);return ROLES[r]?r:(LS.get("premium",false)?"premium":"free")};
@@ -463,7 +463,9 @@ R.add=(editId)=>{const E=editId?allSleds().find(x=>x.id==editId):null;
   const v=k=>E&&E[k]!=null?esc(E[k]):(draft&&draft[k]!=null?esc(draft[k]):"");
   const pics=["collection-red-swirl-deck-photos-p28.jpg","collection-pictorial-deck-photos-p31.jpg","sherwood-bros-sled-top-owner-horizontal.jpg","whx-young-america-c1855-p51.jpg","paris-dirigo-clipper-p56.jpg"];
   setTimeout(()=>{
-    const getPics=picker("addpk",E?E.imgs:[],pics.map(p=>"images/"+p));
+    const carried=idCarryPhoto||(draft&&draft.photo?phURL(draft.photo):"");
+    const carry=!E&&draft&&carried&&/^data:image\//.test(carried)?[carried]:[];
+    const getPics=picker("addpk",E?E.imgs:carry,pics.map(p=>"images/"+p));
     bindMaker("addmk",pre);
     if(E){$("#addf").condition.value=E.condition;const lt=$("#addf").querySelector(`input[name=locType][value=${E.locType||"found"}]`);if(lt)lt.checked=true;$("#addf").shared.checked=!!E.shared}
     if(draft){if(draft.years)$("#addf").years.value=draft.years;if(draft.zip&&$("#addf").zip)$("#addf").zip.value=draft.zip;if(draft.model)$("#addf").model.value=draft.model}
@@ -482,7 +484,7 @@ R.add=(editId)=>{const E=editId?allSleds().find(x=>x.id==editId):null;
       const pinNote=lt==="na"||!town?"":(!g?" · no map pin: we couldn't find that town (you can edit it later)":(g.how==="region"||g.how==="state"?" · map pin placed at the "+(cc==="US"?"state":cc==="CA"?"province":"county/region")+" centre":""))+(pc.cut?" · only the first part of the postcode was kept":"");
       const base=E?Object.assign({},E):{id:"u"+Date.now(),user:"you",userAdded:true,mine:true,likes:0};
       const s=Object.assign(base,makerVals(f),{model:f.get("model")||"Untitled sled",sledType:SLED_TYPES.includes(f.get("sledType"))?f.get("sledType"):"",years:String(f.get("years")||"").trim()||"Unknown",year:undefined,size:f.get("size")||"—",condition:f.get("condition"),found:f.get("found")||"—",notes:f.get("notes")||"",shared:!!f.get("shared"),locType:lt,country:cc,city:lt==="na"?"":city,region:lt==="na"?"":st,nation:cc==="GB"&&lt!=="na"?nation:"",postal:lt==="na"?"":zip,zip:cc==="US"&&lt!=="na"?zip:"",town:town,lat:g?g.lat:null,lng:g?g.lng:null,geo:g?g.how:null,imgs:getPics().length?await storePics(getPics()):["images/collection-red-swirl-deck-photos-p28.jpg"],img:undefined});s.img=s.imgs[0];if(adminEdit)s.editedBy="Sled Finder";
-      if(E){await lsSave(()=>saveSled(s));toast("Changes saved"+pinNote,pinNote?5000:0)}else{await lsSave(()=>addSled(s));try{LS.set("idDraft",null)}catch(x){}toast("Sled saved to your collection"+pinNote,pinNote?5000:0)}
+      if(E){await lsSave(()=>saveSled(s));toast("Changes saved"+pinNote,pinNote?5000:0)}else{await lsSave(()=>addSled(s));try{LS.set("idDraft",null)}catch(x){}idCarryPhoto=null;toast("Sled saved to your collection"+pinNote,pinNote?5000:0)}
       if(String(s.id).startsWith("u"))autoSync(s);
       location.hash="#/sled/"+s.id}catch(err){saveErr(err)}finally{btn.disabled=false;btn.textContent=lbl}};
   });
@@ -506,7 +508,7 @@ R.add=(editId)=>{const E=editId?allSleds().find(x=>x.id==editId):null;
   <label class="toggle"><span>Share in the Sled Maker and Model Database<small>Off = only you can see it</small></span><span class="sw"><input type="checkbox" name="shared" checked><i></i></span></label>
   ${adminEdit?'<p class="legend" style="margin:0;padding:0">Saving marks this post “Edited by Sled Finder”.</p>':ackHTML()}
   <button class="btn solid" type="submit">${E?"Save changes":"Save sled"}</button>
-  ${E?"":`<p class="legend" style="margin:0">${openAccess()?"You can edit or delete your own posts later.":"Paid members can edit or delete their own posts later."}</p>${draft?'<p class="legend" style="margin:0">Maker, years and origin ZIP were filled from the Photo ID preview. You can change anything before you save.</p>':""}<a class="btn" href="#/identify">📷 Identify from a photo first ${previewBadge}</a><a class="btn" href="#/idhelp">Not sure? Ask “What sled is this?”</a>`}</form>`;
+  ${E?"":`<p class="legend" style="margin:0">${openAccess()?"You can edit or delete your own posts later.":"Paid members can edit or delete their own posts later."}</p>${draft?'<p class="legend" style="margin:0">Maker, years and origin ZIP were filled from the Photo ID preview'+((idCarryPhoto||(draft&&draft.photo&&phURL(draft.photo)))?"; your photo from Identify is attached above":"")+'. You can change anything before you save.</p>':""}<a class="btn" href="#/identify">📷 Identify from a photo first ${previewBadge}</a><a class="btn" href="#/idhelp">Not sure? Ask “What sled is this?”</a>`}</form>`;
 };
 R.edit=id=>R.add(id);
 R.sled=id=>{const s=allSleds().find(x=>x.id==id);if(!s)return R.home();const m=+s.maker?M(s.maker):null;
@@ -793,14 +795,156 @@ const ID_DEMO={
     rows:[{key:"acme",pct:22},{key:"pratt",pct:18},{key:"kal",pct:11},{key:"garton",pct:9},{key:"paris",pct:8}]}
 };
 
+// ===== Photo ID training set (17 Dec 2026) =====
+// Labeled photos from "Identify a sled" are compressed on the phone (max 1200 px, JPEG ~0.82; done when the photo
+// is picked), uploaded to the "photos" bucket at <user-id>/training/<random>.jpg and recorded in public.training_samples
+// (docs/migrations/2026-12-17-training-samples.sql). Photos that cannot be uploaded yet (signed out, offline, or the
+// table not set up yet) wait in a queue on this phone and are uploaded on the next visit once signed in.
+let idCarryPhoto=null;   // photo picked on Identify, carried into Add a Sled (this session only)
+const TR_ANGLES=["","Top-down","Side profile","Runners","Decal / stamp","Underside hardware","Steering bar","Bumper / front end","Other"];
+const trQueue=()=>{const q=LS.get("trainQueue",[]);return Array.isArray(q)?q:[]};
+const trSignedIn=()=>!!(CLOUD&&CLOUD.user&&CLOUD.client);
+const trMissingTable=e=>/PGRST205|42P01|training_samples/i.test(String((e&&(e.code||""))+" "+(e&&e.message||e)));
+function trLabel(sel){
+  if(sel.makerText)return String(sel.makerText).trim()+" (Custom)";
+  if(sel.brand)return sel.brand;
+  if(+sel.maker&&M(+sel.maker))return disp(M(+sel.maker));
+  return "Unknown maker";
+}
+async function trSha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "t"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}}
+async function trCounts(){
+  if(!trSignedIn())return null;
+  try{
+    const all=await CLOUD.client.from("training_samples").select("id",{count:"exact",head:true});
+    if(all.error)throw all.error;
+    return {total:all.count||0};
+  }catch(e){return {error:e}}
+}
+async function trMakerCount(sel){
+  if(!trSignedIn())return null;
+  try{
+    let q=CLOUD.client.from("training_samples").select("id",{count:"exact",head:true});
+    q=+sel.maker?q.eq("maker_id",+sel.maker).eq("brand",sel.brand||""):q.is("maker_id",null).eq("maker_name",trLabel(sel));
+    const r=await q;return r.error?null:r.count;
+  }catch(e){return null}
+}
+async function trUpload(item){
+  const blob=await (await fetch(item.photo)).blob();
+  const path=CLOUD.user.id+"/training/"+item.key+".jpg";
+  const up=await CLOUD.client.storage.from("photos").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"31536000"});
+  if(up.error)throw up.error;
+  const url=CLOUD.client.storage.from("photos").getPublicUrl(path).data.publicUrl;
+  const row={user_id:CLOUD.user.id,maker_id:+item.sel.maker||null,maker_name:trLabel(item.sel),brand:item.sel.brand||"",model:item.sel.model||"",years:item.years||"",photo_url:url,storage_path:path,angle_note:item.angle||"",source:item.source||"identify"};
+  const ins=await CLOUD.client.from("training_samples").insert(row);
+  if(ins.error&&!/duplicate key|23505/i.test(String(ins.error.code||"")+" "+String(ins.error.message||"")))throw ins.error;   // same photo + label already saved = saved
+  return {ok:true};
+}
+async function trFlushQueue(){
+  if(!trSignedIn())return 0;
+  const q=trQueue();if(!q.length)return 0;
+  const left=[];let sent=0;
+  for(const it of q){
+    const photo=phURL(it.photo)||it.photo;
+    if(!photo||!/^data:image\//.test(photo)){continue}
+    if(it.user&&it.user!==CLOUD.user.id){left.push(it);continue}
+    try{await trUpload(Object.assign({},it,{photo}));sent++}catch(e){left.push(it)}
+  }
+  try{LS.set("trainQueue",left)}catch(e){}
+  return sent;
+}
+// status: "saved" | "queued" | "signin" | "notable" | "error" | "demo"
+async function trSave(photo,sel,opts){
+  opts=opts||{};
+  const key=(await trSha(photo))+"-"+((+sel.maker)||0)+"-"+(sel.brand||sel.makerText||"").replace(/[^a-z0-9]+/gi,"_").slice(0,30);
+  const item={key,photo,sel:{maker:+sel.maker||0,brand:sel.brand||"",makerText:sel.makerText||"",model:sel.model||""},years:opts.years||"",angle:opts.angle||"",source:opts.source||"identify",at:Date.now(),user:trSignedIn()?CLOUD.user.id:null};
+  const queueIt=async()=>{const q=trQueue();if(q.some(x=>x.key===key&&(!x.user||!item.user||x.user===item.user)))return;const [ref]=await storePics([photo]);q.push(Object.assign({},item,{photo:ref}));LS.set("trainQueue",q)};
+  if(!CLOUD)return {status:"demo"};
+  if(!trSignedIn()){try{await queueIt()}catch(e){}return {status:"signin"}}
+  try{await trUpload(item);return {status:"saved"}}
+  catch(e){
+    try{await queueIt()}catch(x){}
+    if(trMissingTable(e))return {status:"notable"};
+    if(typeof navigator!=="undefined"&&navigator.onLine===false)return {status:"queued"};
+    return {status:"error",error:String(e&&e.message||e)};
+  }
+}
+
 R.identify=()=>{
   bar("Identify a sled",{back:true,sub:"Preview"});tab("home");
   const tryNote=canViewCatalog()?"":`<div class="id-try"><b>Try the preview.</b> Use the sample photo to see how Photo ID will work. Results are sample matches, not a real identification.</div>`;
   setTimeout(()=>{
     const preview=$("#idpreview"), file=$("#idfile"), go=$("#idgo"), results=$("#idresults"), hint=$("#idhint");
-    const showPreview=src=>{preview.style.backgroundImage=`url('${src}')`;preview.classList.add("has");preview.dataset.src=src;go.disabled=false;hint.textContent="You can retake or choose a different photo, then run the preview identification."};
-    file.onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;try{showPreview(await resizeFile(f))}catch(e){const r=new FileReader();r.onload=()=>showPreview(r.result);r.readAsDataURL(f)}};
-    $("#idsample").onclick=()=>showPreview("images/flexible-flyer-3c-p60.jpg");
+    const train=$("#idtrain"), tstat=$("#idtrstatus"), tcount=$("#idtrcount");
+    let curPhoto=null, curSample=false, savedThisPhoto=false;
+    const showCount=async()=>{
+      if(!tcount)return;
+      const qn=trQueue().length;
+      const qtxt=qn?` · ${qn} waiting on this phone to upload`:"";
+      if(!CLOUD){tcount.textContent="Training set: available in the live app."+qtxt;return}
+      if(!trSignedIn()){tcount.innerHTML=`Training set: <a href="#/account">sign in</a> to save training photos to the cloud.`+qtxt;return}
+      const c=await trCounts();
+      if(!c||c.error){tcount.textContent=(c&&trMissingTable(c.error)?"Training set: the cloud training table is not set up yet.":"Training set: count unavailable right now.")+qtxt;return}
+      tcount.textContent=`Training photos saved: ${c.total}`+qtxt;
+    };
+    const setStatus=(html,kind)=>{if(!tstat)return;tstat.innerHTML=html;tstat.className="id-tr-status"+(kind?" "+kind:"");tstat.classList.remove("hide")};
+    const showPreview=(src,sample)=>{
+      curPhoto=src;curSample=!!sample;savedThisPhoto=false;
+      preview.style.backgroundImage=`url('${src}')`;preview.classList.add("has");preview.dataset.src=src;go.disabled=false;
+      hint.textContent="You can retake or choose a different photo, then run the preview identification or save it for training.";
+      if(train){train.classList.toggle("hide",curSample);const nx=$("#idtrnext");if(nx)nx.classList.add("hide")}
+      if(tstat)tstat.classList.add("hide");
+      results.classList.add("hide");results.innerHTML="";
+    };
+    file.onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;let src;try{src=await resizeFile(f,1200,.82)}catch(e){src=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)})}showPreview(src,false);file.value=""};
+    $("#idsample").onclick=()=>showPreview("images/flexible-flyer-3c-p60.jpg",true);
+    const angleNow=()=>{const a=$("#idtrangle");return a?a.value:""};
+    const yearsNow=()=>String(($("#idyears")||{}).value||"").trim();
+    // Saves the current photo with a confirmed maker label and reports the result on screen.
+    const saveTraining=async(sel,source,btn)=>{
+      if(!curPhoto){toast("Add a photo first");return null}
+      if(curSample){setStatus("The sample photo is not saved for training. Upload a photo of a real sled.","warn");return null}
+      const lbl=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Saving…"}
+      let res;
+      try{res=await trSave(curPhoto,sel,{years:yearsNow(),angle:angleNow(),source})}catch(e){res={status:"error",error:String(e&&e.message||e)}}
+      if(btn){btn.disabled=false;btn.textContent=lbl}
+      const name=esc(trLabel(sel));
+      if(res.status==="saved"){
+        savedThisPhoto=true;
+        const mc=await trMakerCount(sel), c=await trCounts();
+        setStatus(`<b>Saved to training set: ${name}</b>${mc!=null?` (${mc} training photo${mc===1?"":"s"} for ${name}${c&&!c.error?`; ${c.total} in total`:""})`:(c&&!c.error?` (${c.total} training photo${c.total===1?"":"s"} saved)`:"")}`,"ok");
+        const nx=$("#idtrnext");if(nx)nx.classList.remove("hide");
+      }else if(res.status==="signin"){
+        setStatus(`<b>Not saved to the cloud yet.</b> This photo (${name}) is kept on this phone. <a href="#/account">Sign in</a> so your training photos save to the cloud; it will upload the next time you open this screen signed in.`,"warn");
+      }else if(res.status==="notable"){
+        setStatus(`<b>Not saved to the cloud yet.</b> This photo (${name}) is kept on this phone because the training table is not set up in the cloud yet. It will upload automatically once it is.`,"warn");
+      }else if(res.status==="queued"){
+        setStatus(`<b>Saved on this phone for now.</b> This photo (${name}) will upload to the training set when you are back online.`,"warn");
+      }else if(res.status==="demo"){
+        setStatus("Training photos are saved in the live app only.","warn");
+      }else{
+        setStatus(`<b>Couldn't save to the training set.</b> ${esc(res.error||"")} The photo is kept on this phone and will be retried.`,"warn");
+      }
+      showCount();
+      return res;
+    };
+    const nextPhoto=()=>{
+      curPhoto=null;curSample=false;savedThisPhoto=false;idCarryPhoto=null;
+      preview.style.backgroundImage="";preview.classList.remove("has");delete preview.dataset.src;go.disabled=true;
+      results.classList.add("hide");results.innerHTML="";
+      if(train)train.classList.add("hide");
+      const nx=$("#idtrnext");if(nx)nx.classList.add("hide");
+      hint.textContent="Upload the next sled photo.";
+      try{file.click()}catch(e){}
+      window.scrollTo(0,0);
+    };
+    const trnext=$("#idtrnext");if(trnext)trnext.onclick=nextPhoto;
+    const trmk=$("#idtrmk"),trcw=$("#idtrcw");if(trmk)trmk.onchange=()=>trcw.classList.toggle("hide",trmk.value!=="custom");
+    const trsave=$("#idtrsave");if(trsave)trsave.onclick=()=>{
+      if(!trmk.value){toast("Choose the maker for this photo");return}
+      const custom=String(($("#idtrcustom")||{}).value||"").trim();
+      if(trmk.value==="custom"&&!custom){toast("Type the custom maker name");return}
+      saveTraining(idChoiceFromKey(trmk.value,custom),"identify-save",trsave);
+    };
     const renderResults=(mode,busy)=>{
       if(busy){results.innerHTML=`<div class="id-busy"><span class="spin"></span> Identifying…</div>`;results.classList.remove("hide");return}
       const demo=ID_DEMO[mode]||ID_DEMO.high, low=demo.band==="low";
@@ -822,21 +966,32 @@ R.identify=()=>{
           <label>Maker<select id="idalt"><option value="unknown">Unknown maker</option><option value="custom">Custom…</option>${idMakerOpts()}</select></label>
           <label class="hide" id="idaltcw">Custom maker<input id="idaltcustom" placeholder="e.g. Likely Pratt or Kalamazoo"></label>
           <button type="button" class="btn pine" id="idaltgo">Use this maker and add the sled</button>
+          <button type="button" class="btn" id="idaltsave">Save this maker as the training label only</button>
         </div>
         <button type="button" class="btn" id="iddone">I'm done — just needed the ID</button>
         <p class="legend" style="margin:8px 0 0"><button type="button" class="linkish" id="idtoggle">${low?"Show typical sample results":"Show the low-confidence example"}</button></p>`;
-      const goAdd=sel=>{LS.set("idDraft",Object.assign({},sel,{years:($("#idyears")||{}).value||"",zip:($("#idzip")||{}).value||""}));location.hash="#/add"};
+      const goAdd=async(sel,source)=>{
+        if(curPhoto&&!curSample&&!savedThisPhoto){await saveTraining(sel,source)}
+        idCarryPhoto=curPhoto&&!curSample?curPhoto:null;
+        let photoRef=null;
+        if(idCarryPhoto){try{photoRef=(await storePics([idCarryPhoto]))[0]}catch(e){photoRef=null}}
+        LS.set("idDraft",Object.assign({},sel,{years:($("#idyears")||{}).value||"",zip:($("#idzip")||{}).value||"",photo:photoRef}));
+        if(curPhoto&&!curSample&&!savedThisPhoto&&trQueue().length)toast("Training photo kept on this phone — see Identify a sled for details",4000);
+        location.hash="#/add"};
       const picked=()=>{const r=results.querySelector('input[name=idpick]:checked');return r?idChoiceFromKey(r.value):null};
-      const conf=$("#idconfirm");if(conf)conf.onclick=()=>{const custom=($("#idcustom")||{}).value;if(custom&&String(custom).trim()){goAdd(idChoiceFromKey("custom",String(custom).trim()));return}const sel=picked();if(!sel){toast("Pick a maker, or use Unknown / Custom");return}goAdd(sel)};
+      const conf=$("#idconfirm");if(conf)conf.onclick=()=>{const custom=($("#idcustom")||{}).value;if(custom&&String(custom).trim()){goAdd(idChoiceFromKey("custom",String(custom).trim()),"identify-add");return}const sel=picked();if(!sel){toast("Pick a maker, or use Unknown / Custom");return}goAdd(sel,"identify-add")};
       const corr=$("#idcorrect");if(corr)corr.onclick=()=>{$("#idcorrectbox").classList.remove("hide");$("#idcorrectbox").scrollIntoView({block:"nearest"})};
       const alt=$("#idalt"),cw=$("#idaltcw");if(alt)alt.onchange=()=>cw.classList.toggle("hide",alt.value!=="custom");
-      const altgo=$("#idaltgo");if(altgo)altgo.onclick=()=>goAdd(idChoiceFromKey(alt.value,($("#idaltcustom")||{}).value||""));
-      const unk=$("#idunk");if(unk)unk.onclick=()=>goAdd(idChoiceFromKey("unknown"));
+      const altSel=()=>{const custom=String(($("#idaltcustom")||{}).value||"").trim();if(alt.value==="custom"&&!custom){toast("Type the custom maker name");return null}return idChoiceFromKey(alt.value,custom)};
+      const altgo=$("#idaltgo");if(altgo)altgo.onclick=()=>{const s=altSel();if(s)goAdd(s,"identify-correct")};
+      const altsave=$("#idaltsave");if(altsave)altsave.onclick=()=>{const s=altSel();if(s)saveTraining(s,"identify-correct",altsave)};
+      const unk=$("#idunk");if(unk)unk.onclick=()=>goAdd(idChoiceFromKey("unknown"),"identify-unknown");
       const cb=$("#idcustbtn");if(cb)cb.onclick=()=>{$("#idcustwrap").classList.remove("hide");const i=$("#idcustom");if(i)i.focus()};
       const done=$("#iddone");if(done)done.onclick=()=>{toast("Identification not posted");location.hash="#/home"};
       const tog=$("#idtoggle");if(tog)tog.onclick=()=>renderResults(low?"high":"low",false);
     };
     go.onclick=()=>{if(!preview.dataset.src){toast("Add a photo first");return}renderResults("high",true);setTimeout(()=>renderResults("high",false),700)};
+    (async()=>{const sent=await trFlushQueue();if(sent)toast(`${sent} training photo${sent===1?"":"s"} uploaded from this phone`,3500);showCount()})();
   });
   return `<div class="id-note">${esc(ID_PREVIEW_NOTE)}</div>
     <div class="pad id-flow">${tryNote}
@@ -846,7 +1001,18 @@ R.identify=()=>{
         <label class="btn">Upload a photo<input type="file" id="idfile" accept="image/*" hidden></label>
         <button type="button" class="btn" id="idsample">Use a sample photo</button>
       </div>
-      <p class="small muted" id="idhint">In a real build, location data is stripped from the photo before it is stored or sent. This preview never leaves your browser.</p>
+      <p class="small muted" id="idhint">Photos are resized on your phone before they are saved. A photo is only sent to Sled Finder when you save it for training or add the sled.</p>
+      <div class="id-train form hide" id="idtrain">
+        <b>Save this photo for training</b>
+        <p class="small muted" style="margin:4px 0 0">Pick the maker you know made this sled and save the photo as a labeled training photo. This does not add a sled to your collection. The sample matches are not an identification, so choose the maker yourself.</p>
+        <label>Maker<select id="idtrmk"><option value="">Choose the maker…</option><option value="unknown">Unknown maker</option><option value="custom">Custom…</option>${idMakerOpts()}</select></label>
+        <label class="hide" id="idtrcw">Custom maker<input id="idtrcustom" placeholder="e.g. Likely Pratt or Kalamazoo"></label>
+        <label>Angle (optional)<select id="idtrangle">${TR_ANGLES.map(a=>`<option value="${esc(a)}">${a?esc(a):"—"}</option>`).join("")}</select></label>
+        <button type="button" class="btn pine" id="idtrsave">Save label for training</button>
+      </div>
+      <p class="id-tr-status hide" id="idtrstatus" role="status"></p>
+      <button type="button" class="btn hide" id="idtrnext">Upload next photo</button>
+      <p class="small muted" id="idtrcount" style="margin:6px 0 0"></p>
       <div class="id-angles">
         <b>Helpful angles</b>
         <ul>
