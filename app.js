@@ -776,9 +776,16 @@ function idChoiceFromKey(key, customText){
   if(key==="unknown")return {maker:0,brand:"",makerText:"",model:""};
   if(key==="custom")return {maker:0,makerText:customText||"",model:""};
   const m=mapByKey(key);
-  if(!m)return {maker:0,makerText:"",model:""};
-  return {maker:m.id,brand:m.brand||"",makerText:"",model:""};
+  if(m)return {maker:m.id,brand:m.brand||"",makerText:"",model:""};
+  // Values from the full maker list (same as the Add a Sled maker dropdown).
+  if(SPLIT_BRANDS[key])return {maker:2,brand:SPLIT_BRANDS[key].brand,makerText:"",model:""};
+  if(/^\d+$/.test(String(key))&&M(+key))return {maker:+key,brand:"",makerText:"",model:""};
+  return {maker:0,makerText:"",model:""};
 }
+// Identify-a-sled "pick a different maker" list: every maker in the app (Fire Fly and Yankee Clipper listed separately,
+// as in the Add a Sled form), A to Z ignoring a leading "The" or quote marks.
+const idSortKey=l=>String(l).replace(/^[\s"'“”‘’«]+/,"").replace(/^the\s+/i,"").toLowerCase();
+const idMakerOpts=()=>makerEntries().slice().sort((a,b)=>idSortKey(a.label).localeCompare(idSortKey(b.label))).map(e=>`<option value="${e.value}">${esc(e.label)}</option>`).join("");
 const ID_DEMO={
   high:{band:"likely",title:"Likely Flexible Flyer",note:"These are sample scores for the mockup. A real model is not running.",
     rows:[{key:"fflyer",pct:72},{key:"firefly",pct:14},{key:"paris",pct:6},{key:"snw",pct:4},{key:"garton",pct:2}]},
@@ -812,7 +819,7 @@ R.identify=()=>{
         <button type="button" class="btn solid" id="idconfirm">${low?"Continue with a selection":"Confirm and add this sled"}</button>
         <button type="button" class="btn" id="idcorrect">Correct — pick a different maker</button>
         <div id="idcorrectbox" class="id-correct form hide">
-          <label>Maker<select id="idalt"><option value="unknown">Unknown maker</option><option value="custom">Custom…</option>${MAP_MAKERS.map(m=>`<option value="${m.key}">${esc(m.label)}</option>`).join("")}</select></label>
+          <label>Maker<select id="idalt"><option value="unknown">Unknown maker</option><option value="custom">Custom…</option>${idMakerOpts()}</select></label>
           <label class="hide" id="idaltcw">Custom maker<input id="idaltcustom" placeholder="e.g. Likely Pratt or Kalamazoo"></label>
           <button type="button" class="btn pine" id="idaltgo">Use this maker and add the sled</button>
         </div>
